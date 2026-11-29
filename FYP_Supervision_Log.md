@@ -2,7 +2,7 @@
 
 | Date | Type | Key points | Decisions / feedback | Actions |
 | --- | --- | --- | --- | --- |
-| 6 Oct 2026 | First meeting  | My initial idea: a route planner covering the whole of Europe, balancing cost, journey time and weather. Discussed keeping an FYP development and decision log. | Supervisor advised the project was too big and the scope should be reduced. Weather and Europe-wide coverage were dropped before my first proposal. | Reduce scope; write and submit the proposal; start a decision log. |
+| 6 Oct 2026 | First meeting  | My initial idea: a route planner covering the whole of Europe, balancing cost, journey time and weather. Discussed keeping an FYP development and decision log. | Supervisor advised the project was too big, and the scope should be reduced. Weather and Europe-wide coverage were dropped before my first proposal. | Reduce scope; write and submit the proposal; start a decision log. |
 | Fri 23 Oct 2026, 1:00 pm UK (Teams) | Meeting | Prototype demonstration; project scope, datasets and feedback on direction. | Approved to explore available datasets for the project.  | |
 | 11 Nov 2026 |  email| Dataset and routing methodology. | Lambda must be non-negative, because Dijkstra needs non-negative edge costs. The lambda range and the interchange allowance both need justifying. The routing must account for the incoming service, using a state such as (city, incoming_link_id). | Add the negative-lambda check (T08). Research a source for the lambda range. Build the expanded interchange model. |
 | Thu 19 Nov 2026 | Meeting (about 10 minutes) | Progress: dataset v1 frozen (27 links, 10 cities); own Dijkstra validated against NetworkX (450 of 450 match); lambda sensitivity analysis; interchange model; direction of links; literature gaps. | 30-minute interchange allowance accepted. Undirected links accepted, with the one-direction data collection stated as a limitation; return-direction data optional if time allows. Supervisor advised researching gaps and comparing with the state of the art. | Build the interchange model and test it (T07). Literature review: gaps and comparison with existing planners; find a source for the lambda range. Finish the route-rebuild function, T06c and T10. Update README and logs. |
@@ -11,3 +11,52 @@
 - 19 Nov: the meeting was short, so I emailed a follow-up summary on 19 Nov 2026.
 - Weather is not pursued and is recorded as future work (see decision log).
 - A full reverse-direction dataset was judged impractical; an optional sample check is planned if time allows.
+  
+### Supervisor email: feedback on meeting summary (received Thu 26 Nov 2026)
+
+**From:** Hamid Nasiri (email, reply to my post-meeting summary)
+
+**Feedback:**
+- Freezing Dataset v1 with clear documentation, verifying my Dijkstra against NetworkX (450 comparisons) and the initial λ sensitivity analysis gave the project "a very solid footing".
+- Agreed to proceed with the flat 30-minute interchange allowance using the expanded state-space model.
+- Keeping links undirected is fine for now, with the single-direction fare collection noted as a limitation. Adding return fares later is optional if time permits.
+- Asked me to tell him once the interchange model is running, or if I hit any snags.
+
+**Actions:** Run the real-network check (T07, interchange model vs brute force) and then report back to him. Record the undirected-links decision and the limitation in the decision log, with his approval.
+
+**Status:** tiny-graph test T07a passed (21 Nov). T07 in progress.
+
+---
+
+### Supervisor email: read more research papers (received Thu 26 Nov 2026)
+
+**From:** Hamid Nasiri (email)
+
+**Request:** As mentioned in the last meeting, read more research papers related to the problem before the next meeting (Thu 3 Dec 2026).
+
+**Actions:** Read the key papers in full and write notes; keep the source tracker and search log up to date.
+
+**Status:** source tracker built (about 25 entries, most only skimmed so far); full reads in progress.
+
+---
+
+### Supervisor message: further guidance (received, Fri 27 Nov 2026)
+
+**From:** Hamid Nasiri (message)
+
+**Guidance:**
+- Compare other papers' methods with mine, using the same datasets where possible for a fair comparison.
+- Try to find a research gap I can improve.
+- Good practice (suggestion): find other papers' code on GitHub, run it, compare with my results, and try to improve aspects of it.
+- Write a short report of my experiments and results to discuss at the next meeting.
+- For the cost function, find out how other papers implement it, which parameters they use, and how they optimise the weights.
+- If all of that is done, design and implement a UI and share it for feedback.
+
+**Actions/questions for the next meeting:**
+- Finish T07 and write the short experiments report.
+- Build a table of cost-function parameters and weight-setting methods from papers I have read.
+- Ask: what does "same datasets" mean here, given public timetable code uses data without fares while Dataset v1 has fares?
+- Ask: is running other papers' code expected or optional?
+- Ask: do the reference list, tables, figures and headings count toward the 8,000 words? (The brief says only that appendices are excluded.)
+
+**Status:** not started, except T07 in progress.
