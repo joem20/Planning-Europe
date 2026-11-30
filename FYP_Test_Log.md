@@ -814,8 +814,30 @@ Direct rail link L06 is expected to win at all five λ values because every alte
 
 Direct coach link L23 is expected to win at all five λ values, because every alternative is far longer and dearer. No penalty applies (one link). Predicted cost at λ = 10: £16.99 + 10 × 6.333 = **£80.32**.
 
-**Evidence (commits before running the comparison):**
-- `5e7d6f1`: Document test cases for interchange model on Dataset v1 (test-case design)
-- `2430e5a`: T07 Prediction (before running) (hand predictions for the 8 pairs × 5 λ values)
-- `463ede6`: Fix minor typos in FYP_Test_Log.md (spelling and formatting only; no prediction values changed)
-- `d030ed3`: Complete T07 brute-force reference implementation and tests (`Graph_Construction.ipynb`; reference code tested on G_test, written and committed before the comparison was run)
+# Session summary: Mon 30 Nov 2026
+
+## T07: interchange Dijkstra vs brute force (Dataset v1)
+
+### Commits (in order)
+| Hash | Message | Role |
+|---|---|---|
+| `5e7d6f1` | Document test cases for interchange model on Dataset v1 | Test-case design |
+| `2430e5a` | T07 Prediction (before running) | Hand predictions, committed before any results |
+| `463ede6` | Fix minor typos in FYP_Test_Log.md | 
+| `d030ed3` | Complete T07 brute-force reference implementation and tests | tested on G_test |
+| `63c3c45` | 40-case comparison run | Comparison cells and output |
+
+### What was done
+- Prediction was committed before the comparison was run.
+- Wrote `compare_one_case` (sets λ, runs Dijkstra and brute force, compares cost within 1e-9, checks Dijkstra's links are in the optimal set).
+- Added Dijkstra cities/links and all optimal routes to the result dictionary for diagnosis.
+- Tested on Lyon→Zurich at λ = 10: £149.32, route L24 + L15 via Milan. This matches the hand prediction and the brute force.
+- Wrote the 40-case loop (8 pairs × 5 λ) with `try/except`, separate pass/fail/error counts, and a completeness check.
+
+### Result
+- **40 passed, 0 failed, 0 errors.** Dijkstra agrees with the brute force on cost and links in every case
+
+### Issues 
+- `test_pairs` was overwritten by an earlier route-total cell (3-tuples, e.g. `('Lyon', 'Milan', 564)`). This caused `ValueError: too many values to unpack`. Fixed by renaming to `t07_pairs` and `t07_lambdas`.
+- Every case had exactly one optimal route, so tie handling was never exercised (limitation).
+- Costs have 3 decimals (e.g. 52.915), so nothing is rounded to 2 decimals.
