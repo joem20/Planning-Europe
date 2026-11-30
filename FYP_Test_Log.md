@@ -813,3 +813,9 @@ Direct rail link L06 is expected to win at all five λ values because every alte
 #### 8. Zurich → Frankfurt (control; route + one cost)
 
 Direct coach link L23 is expected to win at all five λ values, because every alternative is far longer and dearer. No penalty applies (one link). Predicted cost at λ = 10: £16.99 + 10 × 6.333 = **£80.32**.
+
+**Evidence (commits before running the comparison):**
+- `5e7d6f1`: Document test cases for interchange model on Dataset v1 (test-case design)
+- `2430e5a`: T07 Prediction (before running) (hand predictions for the 8 pairs × 5 λ values)
+- `463ede6`: Fix minor typos in FYP_Test_Log.md (spelling and formatting only; no prediction values changed)
+- `d030ed3`: Complete T07 brute-force reference implementation and tests (`Graph_Construction.ipynb`; reference code tested on G_test, written and committed before the comparison was run)
