@@ -841,3 +841,33 @@ Direct coach link L23 is expected to win at all five λ values, because every al
 - `test_pairs` was overwritten by an earlier route-total cell (3-tuples, e.g. `('Lyon', 'Milan', 564)`). This caused `ValueError: too many values to unpack`. Fixed by renaming to `t07_pairs` and `t07_lambdas`.
 - Every case had exactly one optimal route, so tie handling was never exercised (limitation).
 - Costs have 3 decimals (e.g. 52.915), so nothing is rounded to 2 decimals.
+### Can-it-fail check: prediction (written before running)
+
+**Date written:** Tue 1 Dec 2026, before the scratch run.
+
+**Change under test:** in a scratch copy of the brute force only, the interchange penalty is changed from 0.5λ per change to 0.25λ per change. Dijkstra and the real brute-force functions are not touched. The comparison should fail wherever the penalty matters.
+
+**Expected result: 11 failures out of 40.**
+
+| Pair | λ values expected to fail | Count | Type of failure | Reason |
+|---|---|---|---|---|
+| Lyon → Zurich | 5, 10, 20, 30 | 4 | Cost only | Both candidate routes have two links, so the penalty cancels in the choice and the winner stays the same, but its cost is lower by 0.25λ in the scratch brute force |
+| Berlin → Cologne | 20 | 1 | Cost and route | Frankfurt route: £130.50 + 0.25 × 20 = £135.50, which beats Direct L21 at £137.99. The brute-force winner changes |
+| Berlin → Cologne | 30 | 1 | Cost only | The winner (L27 + L11) has one change, so its cost is lower by 0.25λ |
+| Amsterdam → Paris | 5 | 1 | Cost and route | Via Brussels: £50.73 + 0.25 × 5 = £51.98, which beats Direct L05 at £52.915. The brute-force winner changes |
+| Lyon → Cologne | 5, 10, 20, 30 | 4 | Cost (route may also change) | The winning routes have two changes, so their costs differ; the route is not predicted either way |
+| Frankfurt → Berlin | none | 0 | | Winning route is a single link, so no penalty applies |
+| London → Paris | none | 0 | | Winning route is a single link |
+| Lyon → Paris | none | 0 | | Winning route is a single link |
+| Zurich → Frankfurt | none | 0 | | Winning route is a single link |
+
+**Totals:**
+- Expected failures: **11**
+- Expected passes: **29**
+- Expected errors: **0**
+- Expected failures at λ = 0: **0**
+- Expected failures on single-link pairs: **0**
+
+**How the result will be checked:** the set of failing (pair, λ) cases will be compared with the 11 listed above, not only the count. Any difference will be recorded in the log.
+
+**After the run:** the scratch change is removed, the real functions are rerun, and 40/40 is confirmed again.
