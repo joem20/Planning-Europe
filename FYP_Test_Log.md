@@ -18,7 +18,7 @@ This file records tests conducted during the development of the graph-based rout
 | T06d | Symmetry of route costs | All 45 unordered city pairs agree within £0.01 across five λ values | 18 Nov 2026 | PASS |
 | T06e | Monotonicity of generalised costs | Minimum cost for every ordered city pair does not decrease as λ increases | 18 Nov 2026 | PASS |
 | T07a | State-based Dijkstra on tiny test graph (A–B–C): interchange penalty applied at a service change, not at the origin | λ = 10: A→C direct, cost 84, links ['T3']. λ = 0: A→B→C, cost 40, links ['T1', 'T2']. A→A: cost 0, route ['A'], links [] | 21 Nov 2026 | PASS |
-| T07 | State-based Dijkstra on Dataset v1: 30-minute interchange penalty (λ × 0.5 h) applied correctly at each service change | State-based result matches brute-force enumeration of simple paths with penalty λ × 0.5 × (links − 1), on a sample of city pairs and λ values | – | Not tested |
+| T07 | State-based Dijkstra on Dataset v1: 30-minute interchange penalty (λ × 0.5 h) applied correctly at each service change | State-based result matches brute-force enumeration of simple paths with penalty λ × 0.5 × (links − 1), on a sample of city pairs and λ values | 01 DEC 2026 | PASS |
 | T08 | Negative lambda validation | Negative λ raises ValueError | 15 Nov 2026 | PASS |
 | T09 | Small graph: A–B–C–D | Minimum cost 8 via A→C→B→D | 15 Nov 2026 | PASS |
 | T10 | Starting city equals destination | cost 0, route [start], no links, for London and Zurich | 20 Nov 2026 | PASS |
@@ -871,3 +871,56 @@ Direct coach link L23 is expected to win at all five λ values, because every al
 **How the result will be checked:** the set of failing (pair, λ) cases will be compared with the 11 listed above, not only the count. Any difference will be recorded in the log.
 
 **After the run:** the scratch change is removed, the real functions are rerun, and 40/40 is confirmed again.
+
+### T07 – Results
+
+**Date run:** Mon 30 Nov 2026 (first run); Tue 1 Dec 2026 (rerun after a Colab runtime reset, hand-prediction comparison and can-it-fail experiment)
+
+**Result: PASS**
+
+**What was tested:** `dijkstra_with_transfers` (expanded-state Dijkstra, 30-minute interchange penalty) against an independent brute-force enumeration on Dataset v1, for 8 ordered city pairs × 5 values of λ (0, 5, 10, 20, 30) = 40 cases.
+
+**Method**
+- City paths come from my own depth-first search of simple paths. I cross-checked it against `nx.all_simple_paths` on three pairs.
+- Parallel links are tried on every hop with `itertools.product`.
+- The brute-force cost is computed from raw `price_gbp` and `time_hours`, independent of the stored generalised costs: total = Σ(price + λ × time) + 0.5λ × (links − 1).
+- The brute force returns the minimum cost and every route within 1e-9 of it. A case passes if the costs agree within 1e-9 and Dijkstra's links are one of the optimal routes.
+- `set_generalised_costs(G, λ)` is called before every Dijkstra run, so no stale costs are used.
+- Expected route counts (564, 324 and 906 for three pairs) were computed by an independent script written with AI assistance and compared with my own code.
+- Negative λ raises `ValueError` in the brute force, consistent with T08.
+
+**Results**
+- 40 of 40 cases passed: cost and links matched, 0 failed, 0 errors.
+- Every case had exactly one optimal route, so tie handling was not exercised.
+- Costs show floating-point tails (e.g. 99.99000000000001), so neither function rounds its result.
+
+**Comparison with hand predictions (committed 27 Nov, `2430e5a`)**
+- 40 of 40 link sequences and 32 of 32 predicted costs matched links compared exactly).
+- The prediction values were typed into the comparison cell after the 40-case run had been seen. They were transcribed from the committed log, which is the fixed reference.
+
+**Can-it-fail check**
+- Prediction committed before running (`e23ca91`): with a deliberately wrong penalty of 0.25λ per change in a scratch copy of the brute force, 11 of 40 cases should fail.
+- Result: exactly those 11 failed, with no unexpected failures and none missing. 9 were cost-only failures and 2 were cost-and-route failures (Berlin → Cologne at λ = 20 and Amsterdam → Paris at λ = 5), as predicted.
+- The cost gaps equalled 0.25λ × the number of changes (e.g. Lyon → Zurich: 1.25, 2.5, 5, 7.5; Lyon → Cologne: 2.5, 5, 10, 15), so the comparison detects the penalty.
+- The real functions were not edited. The real 40-case comparison was rerun afterwards and passed 40/40.
+
+**Problems during the test (not algorithm failures)**
+- A variable name clash: an earlier cell overwrote `test_pairs` with 3-tuples, causing `ValueError: too many values to unpack`. The T07 variables were renamed `t07_pairs` and `t07_lambdas`.
+- The Colab runtime reset between sessions. The first rerun of the loop recorded 40 `NameError`s because the functions were not defined. The cells were rerun in order, and the rerun reproduced the earlier results.
+
+**AI use:** AI helped design the test cases and check the hand-calculated tables
+
+**Limitations**
+- 8 directed pairs on a 10-city, 27-link graph; this is a sample, not every pair.
+- No ties between optimal routes, so the tie-handling logic was not exercised.
+- The brute force uses the same penalty rule as Dijkstra, so this test checks that the algorithm implements the rule correctly. It does not check that the rule matches real-world interchange behaviour.
+
+**Evidence (commits):**
+- `5e7d6f1` – test-case design
+- `2430e5a` – prediction, before running
+- `463ede6` – typo fixes only
+- `d030ed3` – brute-force reference implementation
+- `63c3c45` – 40-case comparison run
+- `50ea8d4` – hand-prediction comparison
+- `e23ca91` – can-it-fail prediction, before running
+- `6334ad3` – can-it-fail experiment and final rerun
