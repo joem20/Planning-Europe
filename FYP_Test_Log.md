@@ -895,7 +895,7 @@ Direct coach link L23 is expected to win at all five λ values, because every al
 - Costs show floating-point tails (e.g. 99.99000000000001), so neither function rounds its result.
 
 **Comparison with hand predictions (committed 27 Nov, `2430e5a`)**
-- 40 of 40 link sequences and 32 of 32 predicted costs matched links compared exactly).
+- 40 of 40 predicted link sequences and 32 of 32 predicted costs matched. Links were compared exactly, and costs were compared with a tolerance of 0.005.
 - The prediction values were typed into the comparison cell after the 40-case run had been seen. They were transcribed from the committed log, which is the fixed reference.
 
 **Can-it-fail check**
@@ -905,7 +905,7 @@ Direct coach link L23 is expected to win at all five λ values, because every al
 - The real functions were not edited. The real 40-case comparison was rerun afterwards and passed 40/40.
 
 **Problems during the test (not algorithm failures)**
-- A variable name clash: an earlier cell overwrote `test_pairs` with 3-tuples, causing `ValueError: too many values to unpack`. The T07 variables were renamed `t07_pairs` and `t07_lambdas`.
+- A variable name clash: an earlier cell overwrote `test_pairs` with 3-tuples, causing `ValueError: too many values to unpack`. I renamed the T07 variables to `t07_pairs` and `t07_lambdas`.
 - The Colab runtime reset between sessions. The first rerun of the loop recorded 40 `NameError`s because the functions were not defined. The cells were rerun in order, and the rerun reproduced the earlier results.
 
 **AI use:** AI helped design the test cases and check the hand-calculated tables
