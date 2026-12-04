@@ -23,7 +23,7 @@ This file records tests conducted during the development of the graph-based rout
 | T09 | Small graph: A–B–C–D | Minimum cost 8 via A→C→B→D | 15 Nov 2026 | PASS |
 | T10 | Starting city equals destination | cost 0, route [start], no links, for London and Zurich | 20 Nov 2026 | PASS |
 | T11 | Regression check: replace inline route-rebuilding loops in T02, T06 and T06b with `rebuild_route()` and rerun | Routes and costs identical to the earlier runs | 21 Nov 2026 | PASS |
-| T12 | Lexicographic comparison (fewest changes, then price) | [date] | [PASS/FAIL, after all parts are done] |
+| T12 | Lexicographic comparison (fewest changes, then price) | T12a tiny graph: all predictions matched; T12b and T12c still to do | 4 Dec 2026 | In progress 
 
 
 ## T01 – Basic Dijkstra test: London to Paris
@@ -948,7 +948,19 @@ Graph: T1 A→B £20.00, 2.0 h; T2 B→C £20.00, 2.0 h; T3 A→C £42.00, 4.2 h
 
 For A → C, the route via B has key (1, 4000): cheaper and shorter, but one change, so the lexicographic method rejects it. At λ = 0 the existing method is predicted to choose A → B → C (£40 against £42). Journey time is the sum of link times only; the 30-minute interchange allowance is not included.
 
-**Results:** [to be added after running]
+**Results (4 Dec 2026):**
+
+| Journey | Key | Cities | Links | Time | Matches prediction |
+|---|---|---|---|---|---|
+| A → C | (0, 4200) | A → C | T3 | 4.2 h | Yes |
+| A → B | (0, 2000) | A → B | T1 | 2.0 h | Yes |
+| B → C | (0, 2000) | B → C | T2 | 2.0 h | Yes |
+
+All three lexicographic results matched the predictions. For A → C, the direct link was chosen over the cheaper route via B, which has key (1, 4000), because it has fewer changes.
+
+Old method at λ = 0: A → B → C via T1 and T2, cost £40.00 (the cheapest by ticket price, since time and the interchange penalty have no weight at λ = 0). Lexicographic method: A → C via T3, key (0, 4200). The two methods choose different routes, as predicted.
+
+**Status:** T12a PASS (3 of 3 lexicographic predictions and the old-method prediction matched).
 
 **Commit:** [hash, second edit]
 
@@ -970,7 +982,7 @@ For A → C, the route via B has key (1, 4000): cheaper and shorter, but one cha
 
 | Check | Result |
 |---|---|
-| T12a tiny graph | [ ] |
+| T12a tiny graph | PASS |
 | T12b Dataset v1 vs reference | [ ] |
 | T12c can-it-fail | [ ] |
 
