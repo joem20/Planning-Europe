@@ -23,6 +23,7 @@ This file records tests conducted during the development of the graph-based rout
 | T09 | Small graph: A–B–C–D | Minimum cost 8 via A→C→B→D | 15 Nov 2026 | PASS |
 | T10 | Starting city equals destination | cost 0, route [start], no links, for London and Zurich | 20 Nov 2026 | PASS |
 | T11 | Regression check: replace inline route-rebuilding loops in T02, T06 and T06b with `rebuild_route()` and rerun | Routes and costs identical to the earlier runs | 21 Nov 2026 | PASS |
+| T12 | Lexicographic comparison (fewest changes, then price) | [date] | [PASS/FAIL, after all parts are done] |
 
 
 ## T01 – Basic Dijkstra test: London to Paris
@@ -924,3 +925,55 @@ Direct coach link L23 is expected to win at all five λ values, because every al
 - `50ea8d4` – hand-prediction comparison
 - `e23ca91` – can-it-fail prediction, before running
 - `6334ad3` – can-it-fail experiment and final rerun
+## T12 — Lexicographic comparison (fewest changes, then price)
+
+**Purpose:** compare the λ-based interchange Dijkstra with a separate search that minimises the number of changes first and then the total ticket price, on the same graph. Decisions: D21 and D22. Journey time is recorded but does not affect the choice, and λ is not used.
+
+**Method:**
+- Key = (changes, price in whole pence). A change is any switch of link between consecutive hops; there is no change at the origin.
+- Equal keys are treated as equally optimal, with no further tie-break.
+- The search is `dijkstra_lexicographic`, a copy of the interchange Dijkstra with the key in place of the cost.
+
+### T12a — Tiny graph (A–B–C)
+
+**Prediction (written 4 Dec 2026, before running):**
+
+Graph: T1 A→B £20.00, 2.0 h; T2 B→C £20.00, 2.0 h; T3 A→C £42.00, 4.2 h.
+
+| Journey | Expected key (changes, pence) | Cities | Links | Time (links only) |
+|---|---|---|---|---|
+| A → C | (0, 4200) | A → C | T3 | 4.2 h |
+| A → B | (0, 2000) | A → B | T1 | 2.0 h |
+| B → C | (0, 2000) | B → C | T2 | 2.0 h |
+
+For A → C, the route via B has key (1, 4000): cheaper and shorter, but one change, so the lexicographic method rejects it. At λ = 0 the existing method is predicted to choose A → B → C (£40 against £42). Journey time is the sum of link times only; the 30-minute interchange allowance is not included.
+
+**Results:** [to be added after running]
+
+**Commit:** [hash, second edit]
+
+### T12b — Dataset v1: predictions and reference check
+
+**Prediction:** [8 pairs, written and committed before running]
+
+**Reference method:** [independent enumeration of all routes with (changes, price), accepting ties]
+
+**Results:** [to be added]
+
+### T12c — Can it fail? (key order swapped)
+
+**Prediction:** [which pairs should change]
+
+**Results:** [to be added]
+
+### T12 summary
+
+| Check | Result |
+|---|---|
+| T12a tiny graph | [ ] |
+| T12b Dataset v1 vs reference | [ ] |
+| T12c can-it-fail | [ ] |
+
+**Limitations:** [write after running]
+
+**AI use:** AI helped me design the comparison and review my reasoning; I wrote the search code and the tests myself.
