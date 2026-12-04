@@ -962,7 +962,7 @@ Old method at λ = 0: A → B → C via T1 and T2, cost £40.00 (the cheapest by
 
 **Status:** T12a PASS (3 of 3 lexicographic predictions and the old-method prediction matched).
 
-**Commit:** [hash, second edit]
+**Commit:** `7200b81` (results)
 
 ### T12b — Dataset v1: predictions and reference check
 
