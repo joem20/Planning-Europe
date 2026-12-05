@@ -968,7 +968,7 @@ Old method at λ = 0: A → B → C via T1 and T2, cost £40.00 (the cheapest by
 
 **Prediction (written 5 Dec 2026, before running):**
 
-Key = (changes, price in whole pence). Times are the sum of the link times only (no interchange allowance). Predictions were made by working out the fewest-change routes from the dataset, then the cheapest of those; then checked each prediction against the CSV before I ran any code.
+Key = (changes, price in whole pence). Times are the sum of the link times only (no interchange allowance). I made predictions by finding the fewest-change routes in the dataset, then the cheapest among those; I checked each prediction against the CSV before I ran any code.
 
 | Pair | Key (changes, pence) | Cities | Links | Time |
 |---|---|---|---|---|
@@ -982,6 +982,8 @@ Key = (changes, price in whole pence). Times are the sum of the link times only 
 | Zurich → Frankfurt | (0, 1699) | Zurich → Frankfurt | L23 | 6.333 h |
 
 No ties are expected in any pair. Zurich → Frankfurt (L23, £16.99) is the edge where `int(p*100)` and `round(p*100)` differ (1698 vs 1699).
+
+**Prediction commit:** `228fbf6`
 
 **Reference method:** [independent enumeration of all routes with (changes, price), accepting ties]
 
