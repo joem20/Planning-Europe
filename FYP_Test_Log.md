@@ -987,15 +987,21 @@ No ties are expected in any pair. Zurich → Frankfurt (L23, £16.99) is the edg
 
 **Reference method:** **Reference method:** exhaustive enumeration, independent of `dijkstra_lexicographic`. City paths are enumerated with `nx.all_simple_paths` on a simple copy of the graph (`nx.Graph(G)`), and every combination of parallel links along each city path is generated from the original `G` with `itertools.product`. It does not use Dijkstra's distance table, priority queue, change test or scoring. For each route, it computes changes and price (in whole pence) from the link IDs and edge prices, and keeps every route that shares the smallest key, so ties don't depend on discovery order. Changes are cross-checked as links − 1. Assumption: routes visit each city at most once, since a repeated city only adds price.
 
-**Finding during reference build (5 Dec 2026):** the first version of the reference used `nx.all_simple_paths` directly on the MultiGraph. For Berlin → Cologne it returned two identical optimal routes (L21 twice) instead of one, because the city path is returned once per parallel link (L21 and L26). The key was correct, but a tie would have been reported falsely. Fixed by enumerating city paths on a simple copy of the graph (`nx.Graph(G)`) and reading the links from the original `G`.After the fix: Berlin → Cologne gives (0, 999) with one route (L21); Lyon → Zurich gives (1, 5066) with one route (L24, L15); the tiny graph A → C gives (0, 4200) with one route (T3).
+**Finding during reference build (5 Dec 2026):** the first version of the reference used `nx.all_simple_paths` directly on the MultiGraph. For Berlin → Cologne, it returned two identical optimal routes (L21 twice) instead of one, because the city path is returned once per parallel link (L21 and L26). The key was correct, but a tie would have been reported falsely. Fixed by enumerating city paths on a simple copy of the graph (`nx.Graph(G)`) and reading the links from the original `G`.After the fix: Berlin → Cologne gives (0, 999) with one route (L21); Lyon → Zurich gives (1, 5066) with one route (L24, L15); the tiny graph A → C gives (0, 4200) with one route (T3).
 
-**Results:** [to be added]
+**Results (5 Dec 2026):** all 8 pairs PASS (64 of 64 checks), 0 FAIL, 0 ERROR.
+
+For each pair, the following eight checks passed: reference key matches the prediction; no ties (exactly one optimal route); predicted links are reference-optimal; Dijkstra key matches the reference; Dijkstra links are reference-optimal; Dijkstra time matches the reference route; Dijkstra time matches the prediction (tolerance 1e-6); predicted cities match Dijkstra's route.
+
+**What this shows and does not show:** on these 8 pairs `dijkstra_lexicographic` agrees with the exhaustive reference on key, route and time. The predictions matched too, but they were checked against the CSV by AI before running, so that agreement is weaker evidence than the Dijkstra-versus-reference agreement, which is independent. The 8 pairs are the same as in T07 and are a small sample of the 90 ordered pairs. No tie cases occurred, so the "equally optimal" rule was not exercised on this dataset.
+
+**Commit:** [hash, second edit]
 
 ### T12c — Can it fail? (key order swapped)
 
 **Prediction:** [which pairs should change]
 
-**Results:** [to be added]
+
 
 ### T12 summary
 
