@@ -1008,7 +1008,7 @@ For each pair, the following eight checks passed: reference key matches the pred
 | Check | Result |
 |---|---|
 | T12a tiny graph | PASS |
-| T12b Dataset v1 vs reference | [ ] |
+| T12b Dataset v1 vs reference | PASS |
 | T12c can-it-fail | [ ] |
 
 **Limitations:** [write after running]
