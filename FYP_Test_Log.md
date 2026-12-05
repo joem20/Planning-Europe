@@ -995,7 +995,7 @@ For each pair, the following eight checks passed: reference key matches the pred
 
 **What this shows and does not show:** on these 8 pairs `dijkstra_lexicographic` agrees with the exhaustive reference on key, route and time. The predictions matched too, but they were checked against the CSV by AI before running, so that agreement is weaker evidence than the Dijkstra-versus-reference agreement, which is independent. The 8 pairs are the same as in T07 and are a small sample of the 90 ordered pairs. No tie cases occurred, so the "equally optimal" rule was not exercised on this dataset.
 
-**Commit:** [hash, second edit]
+**Commit:** `7c97f74` (results)
 
 ### T12c — Can it fail? (key order swapped)
 
