@@ -966,7 +966,22 @@ Old method at λ = 0: A → B → C via T1 and T2, cost £40.00 (the cheapest by
 
 ### T12b — Dataset v1: predictions and reference check
 
-**Prediction:** [8 pairs, written and committed before running]
+**Prediction (written 5 Dec 2026, before running):**
+
+Key = (changes, price in whole pence). Times are the sum of the link times only (no interchange allowance). Predictions were made by working out the fewest-change routes from the dataset, then the cheapest of those; then checked each prediction against the CSV before I ran any code.
+
+| Pair | Key (changes, pence) | Cities | Links | Time |
+|---|---|---|---|---|
+| Lyon → Zurich | (1, 5066) | Lyon → Milan → Zurich | L24, L15 | 9.366 h |
+| Berlin → Cologne | (0, 999) | Berlin → Cologne | L21 | 6.400 h |
+| Amsterdam → Paris | (0, 3550) | Amsterdam → Paris | L05 | 3.483 h |
+| Lyon → Cologne | (2, 6019) | Lyon → Paris → Brussels → Cologne | L06, L18, L09 | 7.816 h |
+| Frankfurt → Berlin | (0, 999) | Frankfurt → Berlin | L27 | 3.917 h |
+| London → Paris | (0, 2849) | London → Paris | L16 | 8.333 h |
+| Lyon → Paris | (0, 2085) | Lyon → Paris | L06 | 1.933 h |
+| Zurich → Frankfurt | (0, 1699) | Zurich → Frankfurt | L23 | 6.333 h |
+
+No ties are expected in any pair. Zurich → Frankfurt (L23, £16.99) is the edge where `int(p*100)` and `round(p*100)` differ (1698 vs 1699).
 
 **Reference method:** [independent enumeration of all routes with (changes, price), accepting ties]
 
