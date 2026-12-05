@@ -985,7 +985,7 @@ No ties are expected in any pair. Zurich → Frankfurt (L23, £16.99) is the edg
 
 **Prediction commit:** `228fbf6`
 
-**Reference method:** [independent enumeration of all routes with (changes, price), accepting ties]
+**Reference method:** exhaustive enumeration, independent of `dijkstra_lexicographic`. It reuses the T07 route enumeration (`get_city_paths`, `get_link_combinations`) and does not use Dijkstra's distance table, priority queue, change test or scoring. For each route, it computes changes and price (in whole pence) from the link IDs and edge prices, and keeps every route that shares the smallest key, so ties don't depend on discovery order. Changes are cross-checked as links − 1. Assumption: routes visit each city at most once, since a repeated city only adds price.
 
 **Results:** [to be added]
 
