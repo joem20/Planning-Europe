@@ -985,7 +985,9 @@ No ties are expected in any pair. Zurich → Frankfurt (L23, £16.99) is the edg
 
 **Prediction commit:** `228fbf6`
 
-**Reference method:** exhaustive enumeration, independent of `dijkstra_lexicographic`. It reuses the T07 route enumeration (`get_city_paths`, `get_link_combinations`) and does not use Dijkstra's distance table, priority queue, change test or scoring. For each route, it computes changes and price (in whole pence) from the link IDs and edge prices, and keeps every route that shares the smallest key, so ties don't depend on discovery order. Changes are cross-checked as links − 1. Assumption: routes visit each city at most once, since a repeated city only adds price.
+**Reference method:** **Reference method:** exhaustive enumeration, independent of `dijkstra_lexicographic`. City paths are enumerated with `nx.all_simple_paths` on a simple copy of the graph (`nx.Graph(G)`), and every combination of parallel links along each city path is generated from the original `G` with `itertools.product`. It does not use Dijkstra's distance table, priority queue, change test or scoring. For each route, it computes changes and price (in whole pence) from the link IDs and edge prices, and keeps every route that shares the smallest key, so ties don't depend on discovery order. Changes are cross-checked as links − 1. Assumption: routes visit each city at most once, since a repeated city only adds price.
+
+**Finding during reference build (5 Dec 2026):** the first version of the reference used `nx.all_simple_paths` directly on the MultiGraph. For Berlin → Cologne it returned two identical optimal routes (L21 twice) instead of one, because the city path is returned once per parallel link (L21 and L26). The key was correct, but a tie would have been reported falsely. Fixed by enumerating city paths on a simple copy of the graph (`nx.Graph(G)`) and reading the links from the original `G`.After the fix: Berlin → Cologne gives (0, 999) with one route (L21); Lyon → Zurich gives (1, 5066) with one route (L24, L15); the tiny graph A → C gives (0, 4200) with one route (T3).
 
 **Results:** [to be added]
 
