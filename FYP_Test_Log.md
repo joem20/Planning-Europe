@@ -999,7 +999,26 @@ For each pair, the following eight checks passed: reference key matches the pred
 
 ### T12c — Can it fail? (key order swapped)
 
-**Prediction:** [which pairs should change]
+**Prediction (written 5 Dec 2026, before running):**
+
+Experiment: in a scratch copy of `dijkstra_lexicographic` (the real function is left unchanged), swap the key order to (price in pence, changes), so the search minimises price first and changes second. The tuple is then written (price, changes). Compare with the lexicographic predictions from T12b.
+
+Predicted: exactly 2 of the 8 pairs change route; the other 6 keep the same route (their cheapest route is also their fewest-change route).
+
+| Pair | Predicted swapped key (pence, changes) | Predicted route | Links | Changed from T12b? |
+|---|---|---|---|---|
+| Lyon → Zurich | (5066, 1) | Lyon → Milan → Zurich | L24, L15 | No |
+| Berlin → Cologne | (999, 0) | Berlin → Cologne | L21 | No |
+| Amsterdam → Paris | (1698, 1) | Amsterdam → Brussels → Paris | L19, L18 | **Yes** |
+| Lyon → Cologne | (5951, 3) | Lyon → Paris → Brussels → Amsterdam → Cologne | L06, L18, L19, L10 | **Yes** |
+| Frankfurt → Berlin | (999, 0) | Frankfurt → Berlin | L27 | No |
+| London → Paris | (2849, 0) | London → Paris | L16 | No |
+| Lyon → Paris | (2085, 0) | Lyon → Paris | L06 | No |
+| Zurich → Frankfurt | (1699, 0) | Zurich → Frankfurt | L23 | No |
+
+If the test works as intended, the T12b check must FAIL on exactly these 2 pairs (Amsterdam → Paris and Lyon → Cologne) and PASS on the other 6. Any other result means the T12b check is not sensitive to key order.
+
+As in T12b, the predictions were checked against the CSV by AI before running.
 
 
 
