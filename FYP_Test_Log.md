@@ -1020,6 +1020,7 @@ If the test works as intended, the T12b check must FAIL on exactly these 2 pairs
 
 As in T12b, the predictions were checked against the CSV by AI before running.
 
+**Prediction commit:** `d795e94`
 
 
 ### T12 summary
