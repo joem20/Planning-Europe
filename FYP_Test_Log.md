@@ -1083,8 +1083,20 @@ Can-it-fail check: converting the swapped key back to (changes, price), the T12b
 | Lyon → Paris | SAME | SAME | SAME | SAME | SAME |
 | Zurich → Frankfurt | SAME | SAME | SAME | SAME | SAME |
 
-Expected totals: 29 SAME, 11 DIFFERS. The lexicographic route does not depend on λ. The predictions were derived from the T07 and T12b predictions and checked against the CSV by AI before running.
+Expected totals: 29 SAME, 11 DIFFERS. The lexicographic route does not depend on λ. The predictions were derived from the T07 and T12b predictions and AI-checked against the CSV before running.
 
-**Results:** [to be added]
+**Results (6 Dec 2026):** T13 PASS. 40 comparison rows (8 pairs × 5 λ values); 29 SAME and 11 DIFFERS, as predicted; 0 prediction mismatches; 0 search errors; 0 consistency failures (the λ-based search cost equals the independently computed generalised cost in all 40 rows, and the lexicographic key equals the helper's changes and price for all 8 pairs); 0 invariant failures (the lexicographic route never costs less than the λ-based route in generalised cost, never has more changes, and for equal changes is never more expensive in price; identical routes have identical metrics). Full table: `results/t13_comparison.csv`.
 
-**Commit:** [hash, second edit]
+**Findings:** The 40-row comparison produced 29 SAME and 11 DIFFERS, with no prediction mismatches, consistency failures, invariant failures or search errors. No ties occurred in the tested routes.
+
+Across the 11 differing rows, the lexicographic method never used more changes than the λ-based method (Δchanges was either 0 or −1). At λ=0, the lexicographic route was faster and had fewer changes, but cost more in the two differing cases: Lyon → Cologne by £0.68 and Amsterdam → Paris by £18.52.
+
+At λ≥20 (and from λ=5 for London → Paris), the lexicographic route was cheaper but slower in every differing case. For London → Paris, lexicographic selected L16 (£28.49, 8.333 h), while the λ-based method selected L01 (£58.00, 2.333 h). The λ-based route's cost advantage was £0.49 at λ=5 and grew to £150.49 at λ=30. The switch occurs at approximately £4.92/h (£29.51 ÷ 6 h).
+
+Berlin → Cologne at λ=30 was the one differing case where the λ-based method accepted an extra change, paying £19.17 more to save 1.333 hours. The change penalty is λ × 0.5 per change, so its monetary value varies with λ; it is not a fixed charge.
+
+The lexicographic method prioritises fewer changes, then lower ticket price. The λ-based method minimises generalised cost, combining ticket price and journey time, including the λ-dependent change penalty. Across all 40 rows, Δcost (lex − λ) was non-negative, as expected.
+
+**Limitations:** 8 pairs out of 90 ordered pairs, with 5 λ values; the same pairs as T07 and T12. No ties occurred, so the tie rule was not exercised. The comparison is between two objectives on one small dataset (10 cities, 27 links, fares and times from single days in November 2026), so it shows how the rules behave and is not evidence about other networks. The predictions were checked against the CSV by AI before running.
+
+**Commit:** [hash, second edit]. Prediction commit: `3998045`.
