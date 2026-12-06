@@ -1065,3 +1065,26 @@ Can-it-fail check: converting the swapped key back to (changes, price), the T12b
 - T12c tests that the T12b comparison is sensitive to key order. It does not test every other possible bug.
 
 **AI use:** AI helped me design the comparison and review my reasoning; I wrote the search code and the tests myself.
+
+## T13 — Side-by-side comparison: λ-based interchange Dijkstra vs lexicographic rule
+
+**Purpose:** show, for the 8 test pairs and λ = 0, 5, 10, 20, 30, where the λ-based method (`dijkstra_with_transfers`, cost = price + λ × time + 0.5λ per change) and the lexicographic method (`dijkstra_lexicographic`, key = (changes, price)) choose the same route and where they differ. This is the comparison requested at the 27 Nov supervisor message.
+
+**Prediction (written 6 Dec 2026, before running):** "same" means the two methods choose the same sequence of links.
+
+| City pair | λ=0 | λ=5 | λ=10 | λ=20 | λ=30 |
+|---|---|---|---|---|---|
+| Lyon → Zurich | SAME | SAME | SAME | DIFFERS | DIFFERS |
+| Berlin → Cologne | SAME | SAME | SAME | SAME | DIFFERS |
+| Amsterdam → Paris | DIFFERS | SAME | SAME | SAME | SAME |
+| Lyon → Cologne | DIFFERS | SAME | SAME | DIFFERS | DIFFERS |
+| Frankfurt → Berlin | SAME | SAME | SAME | SAME | SAME |
+| London → Paris | SAME | DIFFERS | DIFFERS | DIFFERS | DIFFERS |
+| Lyon → Paris | SAME | SAME | SAME | SAME | SAME |
+| Zurich → Frankfurt | SAME | SAME | SAME | SAME | SAME |
+
+Expected totals: 29 SAME, 11 DIFFERS. The lexicographic route does not depend on λ. The predictions were derived from the T07 and T12b predictions and checked against the CSV by AI before running.
+
+**Results:** [to be added]
+
+**Commit:** [hash, second edit]
