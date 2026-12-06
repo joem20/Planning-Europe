@@ -24,6 +24,7 @@ This file records tests conducted during the development of the graph-based rout
 | T10 | Starting city equals destination | cost 0, route [start], no links, for London and Zurich | 20 Nov 2026 | PASS |
 | T11 | Regression check: replace inline route-rebuilding loops in T02, T06 and T06b with `rebuild_route()` and rerun | Routes and costs identical to the earlier runs | 21 Nov 2026 | PASS |
 | T12 | Lexicographic comparison (fewest changes, then price) | Tiny graph, 8 Dataset v1 pairs against an independent reference, and a key-order can-it-fail check, all as predicted | 4–6 Dec 2026 | PASS |
+| T13 | λ-based vs lexicographic comparison (side by side) | 8 city pairs × 5 λ values = 40 comparisons; 29 SAME and 11 DIFFERS, all as predicted; 0 consistency or invariant failures; table saved to `results/t13_comparison.csv` | 6 Dec 2026 | PASS |
 
 ## T01 – Basic Dijkstra test: London to Paris
 
@@ -1099,4 +1100,4 @@ The lexicographic method prioritises fewer changes, then lower ticket price. The
 
 **Limitations:** 8 pairs out of 90 ordered pairs, with 5 λ values; the same pairs as T07 and T12. No ties occurred, so the tie rule was not exercised. The comparison is between two objectives on one small dataset (10 cities, 27 links, fares and times from single days in November 2026), so it shows how the rules behave and is not evidence about other networks. The predictions were checked against the CSV by AI before running.
 
-**Commit:** [hash, second edit]. Prediction commit: `3998045`.
+**Commit:** 49e0fca. Prediction commit: 3998045.
