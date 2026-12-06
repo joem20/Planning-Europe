@@ -23,8 +23,7 @@ This file records tests conducted during the development of the graph-based rout
 | T09 | Small graph: A–B–C–D | Minimum cost 8 via A→C→B→D | 15 Nov 2026 | PASS |
 | T10 | Starting city equals destination | cost 0, route [start], no links, for London and Zurich | 20 Nov 2026 | PASS |
 | T11 | Regression check: replace inline route-rebuilding loops in T02, T06 and T06b with `rebuild_route()` and rerun | Routes and costs identical to the earlier runs | 21 Nov 2026 | PASS |
-| T12 | Lexicographic comparison (fewest changes, then price) | T12a tiny graph: all predictions matched; T12b and T12c still to do | 4 Dec 2026 | In progress 
-
+| T12 | Lexicographic comparison (fewest changes, then price) | Tiny graph, 8 Dataset v1 pairs against an independent reference, and a key-order can-it-fail check, all as predicted | 4–6 Dec 2026 | PASS |
 
 ## T01 – Basic Dijkstra test: London to Paris
 
@@ -819,7 +818,6 @@ Direct coach link L23 is expected to win at all five λ values, because every al
 
 ## T07: interchange Dijkstra vs brute force (Dataset v1)
 
-### Commits (in order)
 | Hash | Message | Role |
 |---|---|---|
 | `5e7d6f1` | Document test cases for interchange model on Dataset v1 | Test-case design |
@@ -1032,6 +1030,24 @@ Before running the eight pairs, I check the swapped-key scratch function `dijkst
 
 Reason: price is compared first, so the £40.00 route via B beats the £42.00 direct route, even though it has one change. This is the opposite of the real lexicographic result for A → C, which is (0, 4200) via T3.
 
+**Results (6 Dec 2026):**
+
+Tiny-graph check (prediction `cecf71a`): `dijkstra_swapped(G_tiny, "A", "C")` returned key (4000, 1), cities A → B → C, links T1, T2, time 4.0 h. Matches the prediction.
+
+Eight pairs (prediction `d795e94`): all 8 pairs matched the T12c predictions for the swapped function (key, cities, links): 8 PASS, 0 FAIL, 0 ERROR.
+
+Can-it-fail check: converting the swapped key back to (changes, price), the T12b comparison differed for exactly Lyon → Cologne and Amsterdam → Paris, and the route changed for exactly those two pairs. The other six pairs were unchanged. This is the predicted set, with no extra and no missing pairs, so the T12b comparison is sensitive to key order.
+
+| Pair | Swapped route (price first) | Changed from T12b? |
+|---|---|---|
+| Amsterdam → Paris | Amsterdam → Brussels → Paris (L19, L18), 1698 p, 1 change | Yes (T12b: direct L05, 3550 p, 0 changes) |
+| Lyon → Cologne | Lyon → Paris → Brussels → Amsterdam → Cologne (L06, L18, L19, L10), 5951 p, 3 changes | Yes (T12b: L06, L18, L09, 6019 p, 2 changes) |
+| Other six pairs | same route as T12b | No |
+
+**Status:** T12c PASS.
+
+**Commit:** [hash, second edit]
+
 
 ### T12 summary
 
@@ -1039,8 +1055,14 @@ Reason: price is compared first, so the £40.00 route via B beats the £42.00 di
 |---|---|
 | T12a tiny graph | PASS |
 | T12b Dataset v1 vs reference | PASS |
-| T12c can-it-fail | [ ] |
+| T12c can-it-fail | PASS |
 
-**Limitations:** [write after running]
+**Limitations:**
+
+- T12b and T12c use 8 pairs out of 90 ordered pairs, the same pairs as T07. No pair had tied best keys, so the "equally optimal" rule was not exercised on Dataset v1.
+- The predictions were checked against the CSV by AI before running (T12b and T12c), so agreement with the predictions is weaker evidence than the Dijkstra-versus-reference agreement.
+- The lexicographic rule is my adaptation of the principle in Del Mundo et al. (2026), not an exact implementation. Journey time is recorded but not optimised, and λ is not used.
+- The reference assumes routes visit each city at most once.
+- T12c tests that the T12b comparison is sensitive to key order. It does not test every other possible bug.
 
 **AI use:** AI helped me design the comparison and review my reasoning; I wrote the search code and the tests myself.
