@@ -1046,8 +1046,7 @@ Can-it-fail check: converting the swapped key back to (changes, price), the T12b
 
 **Status:** T12c PASS.
 
-**Commit:** [hash, second edit]
-
+**Commit:** `eb52015` (results). Predictions: `d795e94` (eight pairs), `cecf71a` (tiny graph).
 
 ### T12 summary
 
