@@ -1022,6 +1022,16 @@ As in T12b, the predictions were checked against the CSV by AI before running.
 
 **Prediction commit:** `d795e94`
 
+**Tiny-graph sanity check for the scratch function (prediction written 6 Dec 2026, before running):**
+
+Before running the eight pairs, I check the swapped-key scratch function `dijkstra_swapped` (key = (price in pence, changes)) on the tiny graph A–B–C (T1 A→B £20.00, 2.0 h; T2 B→C £20.00, 2.0 h; T3 A→C £42.00, 4.2 h).
+
+| Call | Expected key (pence, changes) | Cities | Links | Time |
+|---|---|---|---|---|
+| `dijkstra_swapped(G_tiny, "A", "C")` | (4000, 1) | A → B → C | T1, T2 | 4.0 h |
+
+Reason: price is compared first, so the £40.00 route via B beats the £42.00 direct route, even though it has one change. This is the opposite of the real lexicographic result for A → C, which is (0, 4200) via T3.
+
 
 ### T12 summary
 
