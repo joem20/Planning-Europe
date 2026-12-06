@@ -1,0 +1,41 @@
+City pair,Lambda,T07 links (lambda-based),T12 links (lexicographic),Predicted,Computed,Prediction matches,T07 price (£),T12 price (£),Delta price (lex - lambda),T07 time (hours),T12 time (hours),Delta time (lex - lambda),T07 changes,T12 changes,Delta changes (lex - lambda),T07 generalised cost (£),T12 generalised cost (£),Delta cost (lex - lambda),T07 cost consistency,T12 key consistency
+Lyon -> Zurich,0,L24 -> L15,L24 -> L15,SAME,SAME,True,50.66,50.66,0.0,9.366,9.366,0.0,1,1,0,50.66,50.66,0.0,True,True
+Lyon -> Zurich,5,L24 -> L15,L24 -> L15,SAME,SAME,True,50.66,50.66,0.0,9.366,9.366,0.0,1,1,0,99.99,99.99,0.0,True,True
+Lyon -> Zurich,10,L24 -> L15,L24 -> L15,SAME,SAME,True,50.66,50.66,0.0,9.366,9.366,0.0,1,1,0,149.32,149.32,0.0,True,True
+Lyon -> Zurich,20,L06 -> L14,L24 -> L15,DIFFERS,DIFFERS,True,96.74,50.66,-46.08,6.0,9.366,3.366,1,1,0,226.74,247.98,21.24,True,True
+Lyon -> Zurich,30,L06 -> L14,L24 -> L15,DIFFERS,DIFFERS,True,96.74,50.66,-46.08,6.0,9.366,3.366,1,1,0,291.74,346.64,54.9,True,True
+Berlin -> Cologne,0,L21,L21,SAME,SAME,True,9.99,9.99,0.0,6.4,6.4,0.0,0,0,0,9.99,9.99,0.0,True,True
+Berlin -> Cologne,5,L21,L21,SAME,SAME,True,9.99,9.99,0.0,6.4,6.4,0.0,0,0,0,41.99,41.99,0.0,True,True
+Berlin -> Cologne,10,L21,L21,SAME,SAME,True,9.99,9.99,0.0,6.4,6.4,0.0,0,0,0,73.99,73.99,0.0,True,True
+Berlin -> Cologne,20,L21,L21,SAME,SAME,True,9.99,9.99,0.0,6.4,6.4,0.0,0,0,0,137.99,137.99,0.0,True,True
+Berlin -> Cologne,30,L27 -> L11,L21,DIFFERS,DIFFERS,True,29.16,9.99,-19.17,5.067,6.4,1.333,1,0,-1,196.17,201.99,5.82,True,True
+Amsterdam -> Paris,0,L19 -> L18,L05,DIFFERS,DIFFERS,True,16.98,35.5,18.52,6.75,3.483,-3.267,1,0,-1,16.98,35.5,18.52,True,True
+Amsterdam -> Paris,5,L05,L05,SAME,SAME,True,35.5,35.5,0.0,3.483,3.483,0.0,0,0,0,52.92,52.92,0.0,True,True
+Amsterdam -> Paris,10,L05,L05,SAME,SAME,True,35.5,35.5,0.0,3.483,3.483,0.0,0,0,0,70.33,70.33,0.0,True,True
+Amsterdam -> Paris,20,L05,L05,SAME,SAME,True,35.5,35.5,0.0,3.483,3.483,0.0,0,0,0,105.16,105.16,0.0,True,True
+Amsterdam -> Paris,30,L05,L05,SAME,SAME,True,35.5,35.5,0.0,3.483,3.483,0.0,0,0,0,139.99,139.99,0.0,True,True
+Lyon -> Cologne,0,L06 -> L18 -> L19 -> L10,L06 -> L18 -> L09,DIFFERS,DIFFERS,True,59.51,60.19,0.68,11.233,7.816,-3.417,3,2,-1,59.51,60.19,0.68,True,True
+Lyon -> Cologne,5,L06 -> L18 -> L09,L06 -> L18 -> L09,SAME,SAME,True,60.19,60.19,0.0,7.816,7.816,0.0,2,2,0,104.27,104.27,0.0,True,True
+Lyon -> Cologne,10,L06 -> L18 -> L09,L06 -> L18 -> L09,SAME,SAME,True,60.19,60.19,0.0,7.816,7.816,0.0,2,2,0,148.35,148.35,0.0,True,True
+Lyon -> Cologne,20,L06 -> L04 -> L09,L06 -> L18 -> L09,DIFFERS,DIFFERS,True,90.2,60.19,-30.01,5.216,7.816,2.6,2,2,0,214.52,236.51,21.99,True,True
+Lyon -> Cologne,30,L06 -> L04 -> L09,L06 -> L18 -> L09,DIFFERS,DIFFERS,True,90.2,60.19,-30.01,5.216,7.816,2.6,2,2,0,276.68,324.67,47.99,True,True
+Frankfurt -> Berlin,0,L27,L27,SAME,SAME,True,9.99,9.99,0.0,3.917,3.917,0.0,0,0,0,9.99,9.99,0.0,True,True
+Frankfurt -> Berlin,5,L27,L27,SAME,SAME,True,9.99,9.99,0.0,3.917,3.917,0.0,0,0,0,29.58,29.58,0.0,True,True
+Frankfurt -> Berlin,10,L27,L27,SAME,SAME,True,9.99,9.99,0.0,3.917,3.917,0.0,0,0,0,49.16,49.16,0.0,True,True
+Frankfurt -> Berlin,20,L27,L27,SAME,SAME,True,9.99,9.99,0.0,3.917,3.917,0.0,0,0,0,88.33,88.33,0.0,True,True
+Frankfurt -> Berlin,30,L27,L27,SAME,SAME,True,9.99,9.99,0.0,3.917,3.917,0.0,0,0,0,127.5,127.5,0.0,True,True
+London -> Paris,0,L16,L16,SAME,SAME,True,28.49,28.49,0.0,8.333,8.333,0.0,0,0,0,28.49,28.49,0.0,True,True
+London -> Paris,5,L01,L16,DIFFERS,DIFFERS,True,58.0,28.49,-29.51,2.333,8.333,6.0,0,0,0,69.67,70.16,0.49,True,True
+London -> Paris,10,L01,L16,DIFFERS,DIFFERS,True,58.0,28.49,-29.51,2.333,8.333,6.0,0,0,0,81.33,111.82,30.49,True,True
+London -> Paris,20,L01,L16,DIFFERS,DIFFERS,True,58.0,28.49,-29.51,2.333,8.333,6.0,0,0,0,104.66,195.15,90.49,True,True
+London -> Paris,30,L01,L16,DIFFERS,DIFFERS,True,58.0,28.49,-29.51,2.333,8.333,6.0,0,0,0,127.99,278.48,150.49,True,True
+Lyon -> Paris,0,L06,L06,SAME,SAME,True,20.85,20.85,0.0,1.933,1.933,0.0,0,0,0,20.85,20.85,0.0,True,True
+Lyon -> Paris,5,L06,L06,SAME,SAME,True,20.85,20.85,0.0,1.933,1.933,0.0,0,0,0,30.52,30.52,0.0,True,True
+Lyon -> Paris,10,L06,L06,SAME,SAME,True,20.85,20.85,0.0,1.933,1.933,0.0,0,0,0,40.18,40.18,0.0,True,True
+Lyon -> Paris,20,L06,L06,SAME,SAME,True,20.85,20.85,0.0,1.933,1.933,0.0,0,0,0,59.51,59.51,0.0,True,True
+Lyon -> Paris,30,L06,L06,SAME,SAME,True,20.85,20.85,0.0,1.933,1.933,0.0,0,0,0,78.84,78.84,0.0,True,True
+Zurich -> Frankfurt,0,L23,L23,SAME,SAME,True,16.99,16.99,0.0,6.333,6.333,0.0,0,0,0,16.99,16.99,0.0,True,True
+Zurich -> Frankfurt,5,L23,L23,SAME,SAME,True,16.99,16.99,0.0,6.333,6.333,0.0,0,0,0,48.66,48.66,0.0,True,True
+Zurich -> Frankfurt,10,L23,L23,SAME,SAME,True,16.99,16.99,0.0,6.333,6.333,0.0,0,0,0,80.32,80.32,0.0,True,True
+Zurich -> Frankfurt,20,L23,L23,SAME,SAME,True,16.99,16.99,0.0,6.333,6.333,0.0,0,0,0,143.65,143.65,0.0,True,True
+Zurich -> Frankfurt,30,L23,L23,SAME,SAME,True,16.99,16.99,0.0,6.333,6.333,0.0,0,0,0,206.98,206.98,0.0,True,True
