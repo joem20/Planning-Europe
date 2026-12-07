@@ -15,7 +15,7 @@
   
 ### Supervisor email: feedback on meeting summary (received Thu 26 Nov 2026)
 
-**From:** Hamid Nasiri (email, reply to my post-meeting summary)
+**From:** Dr Hamid  (email, reply to my post-meeting summary)
 
 **Feedback:**
 - Freezing Dataset v1 with clear documentation, verifying my Dijkstra against NetworkX (450 comparisons) and the initial λ sensitivity analysis gave the project "a very solid footing".
@@ -31,7 +31,7 @@
 
 ### Supervisor email: read more research papers (received Thu 26 Nov 2026)
 
-**From:** Hamid Nasiri (email)
+**From:** Dr Hamid  (email)
 
 **Request:** As mentioned in the last meeting, read more research papers related to the problem before the next meeting (Thu 3 Dec 2026).
 
@@ -43,7 +43,7 @@
 
 ### Supervisor message: further guidance (received, Fri 27 Nov 2026)
 
-**From:** Hamid Nasiri (message)
+**From:** Dr Hamid (message)
 
 **Guidance:**
 - Compare other papers' methods with mine, using the same datasets where possible for a fair comparison.
