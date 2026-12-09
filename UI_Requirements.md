@@ -25,6 +25,7 @@ The Find Route button stays disabled until both cities are selected.
 | Travel time | Hours and minutes. Label: travel time, excluding waiting at changes (Dataset v1 has no waiting times). |
 | Changes | Number of service changes |
 | Generalised cost | £, at the selected λ, including the change penalty of 0.5 × λ per change |
+| How was this calculated? | Collapsible section, closed by default. Shows the formula (generalised cost = price + λ × (travel time + 0.5 × changes)) with the values used, for example £58.00 + £10 × (2.333 + 0.5 × 0) = £81.33. Explains that each change adds 0.5 hours of travel time, valued at λ. |
 
 Data notice shown on the screen: "Indicative fares for Thu 3 Dec 2026, one adult, direct services only. Fares collected 5–6 Nov 2026." (PLESI: honest labelling of prices.)
 
