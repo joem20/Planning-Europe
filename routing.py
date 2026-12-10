@@ -159,3 +159,67 @@ def dijkstra_with_transfers(G, start, destination, lam):
     route_links.reverse()
 
     return total_cost, route_cities, route_links
+
+def evaluate_route(G, links):
+    """
+    Evaluate a route using its link IDs.
+
+    Returns a dictionary containing price_pence, price_gbp,
+    time_hours and changes.
+    """
+
+    total_price_pence = 0
+    total_time = 0
+
+    # Calculate price and journey time for every route link
+    for link_id in links:
+
+        matching_edges = [
+            data
+            for u, v, key, data in G.edges(keys=True, data=True)
+            if key == link_id
+        ]
+
+        # Each link ID must identify exactly one graph edge
+        if len(matching_edges) != 1:
+            raise ValueError(
+                f"Expected one matching edge for {link_id}, "
+                f"found {len(matching_edges)}"
+            )
+
+        data = matching_edges[0]
+
+        # Accumulate price in whole pence
+        total_price_pence += round(data["price_gbp"] * 100)
+
+        # Accumulate scheduled journey time
+        total_time += data["time_hours"]
+
+    # Count changes between consecutive services
+    total_changes = sum(
+        links[i] != links[i - 1]
+        for i in range(1, len(links))
+    )
+
+    return {
+        "price_pence": total_price_pence,
+        "price_gbp": total_price_pence / 100,
+        "time_hours": total_time,
+        "changes": total_changes
+    }
+
+
+def generalised_cost(metrics, lam):
+    """
+    Calculate generalised cost from route metrics.
+
+    Returns the generalised cost in GBP.
+    """
+
+    return (
+        metrics["price_gbp"]
+        + lam * (
+            metrics["time_hours"]
+            + INTERCHANGE_HOURS * metrics["changes"]
+        )
+    )
