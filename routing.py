@@ -35,3 +35,127 @@ def load_graph(csv_path):
         )
 
     return G
+
+def set_generalised_costs(G, lam):
+    """Update every edge with its generalised cost and return G."""
+
+    # Check that lambda is valid
+    if lam < 0:
+        raise ValueError("lambda must be non-negative")
+
+    for _, _, _, data in G.edges(keys=True, data=True):
+
+        price = data["price_gbp"]
+        time = data["time_hours"]
+
+        data["generalised_cost"] = price + lam * time
+
+    return G
+
+def dijkstra_with_transfers(G, start, destination, lam):
+    """
+    Find the lowest generalised-cost route, including transfer penalties.
+
+    Returns:
+        total_cost, route_cities, route_links
+
+    Raises:
+        ValueError for negative lambda or unreachable destination.
+    """
+
+    # Check that lambda is non-negative
+    if lam < 0:
+        raise ValueError("lambda must be non-negative")
+
+    # Starting state: source city with no incoming link
+    start_state = (start, None)
+
+    # Lowest known cost to reach each state
+    distances = {start_state: 0}
+
+    # Store the previous state and link used
+    previous = {}
+
+    # Priority queue: (cost, counter, state)
+    counter = make_counter()
+    priority_queue = [(0, next(counter), start_state)]
+
+    # Process states in order of lowest cost
+    while priority_queue:
+
+        # Get the cheapest state
+        current_cost, _, current_state = heapq.heappop(priority_queue)
+
+        # Skip outdated queue entries
+        if current_cost > distances[current_state]:
+            continue
+
+        # Get the current city and incoming link
+        current_city, incoming_link_id = current_state
+
+        # Examine each outgoing link
+        for neighbour in G.neighbors(current_city):
+
+            for link_id, data in G[current_city][neighbour].items():
+
+                # Calculate the link's generalised cost
+                link_cost = data["generalised_cost"]
+
+                # Apply transfer penalty when changing services
+                transfer_penalty = 0
+
+                if incoming_link_id is not None and incoming_link_id != link_id:
+                    transfer_penalty = lam * INTERCHANGE_HOURS
+
+                # Calculate total cost of this move
+                new_cost = current_cost + link_cost + transfer_penalty
+
+                # Define the next state
+                next_state = (neighbour, link_id)
+
+                # Update if this state is new or a cheaper route is found
+                if next_state not in distances or new_cost < distances[next_state]:
+
+                    distances[next_state] = new_cost
+                    previous[next_state] = (current_state, link_id)
+
+                    heapq.heappush(
+                        priority_queue,
+                        (new_cost, next(counter), next_state)
+                    )
+
+    # Find all states that reach the destination
+    destination_states = [
+        state for state in distances
+        if state[0] == destination
+    ]
+
+    # Check that the destination is reachable
+    if not destination_states:
+        raise ValueError("Destination is unreachable")
+
+    # Select the destination state with the lowest cost
+    best_state = min(
+        destination_states,
+        key=lambda state: distances[state]
+    )
+
+    total_cost = distances[best_state]
+
+    # Reconstruct the route
+    current_state = best_state
+    route_cities = [destination]
+    route_links = []
+
+    while current_state != start_state:
+
+        previous_state, link_id = previous[current_state]
+
+        route_links.append(link_id)
+        current_state = previous_state
+        route_cities.append(current_state[0])
+
+    route_cities.reverse()
+    route_links.reverse()
+
+    return total_cost, route_cities, route_links
