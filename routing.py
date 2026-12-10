@@ -223,3 +223,123 @@ def generalised_cost(metrics, lam):
             + INTERCHANGE_HOURS * metrics["changes"]
         )
     )
+
+def dijkstra_lexicographic(G, start, destination):
+    """
+    Find a route prioritising the fewest service changes,
+    then the lowest ticket price.
+
+    Returns:
+        total_key: (total_changes, total_price_pence)
+        route_cities: ordered list of cities
+        route_links: ordered list of link IDs
+        total_time: total scheduled journey time in hours
+
+    Raises:
+        ValueError if the destination is unreachable.
+    """
+
+    # Starting state: source city with no incoming link
+    start_state = (start, None)
+
+    # Lowest known lexicographic key to reach each state
+    distances = {start_state: (0, 0)}
+
+    # Store the previous state and link used
+    previous = {}
+
+    # Priority queue: (key, counter, state)
+    counter = make_counter()
+    priority_queue = [((0, 0), next(counter), start_state)]
+
+    # Process states in lexicographic order
+    while priority_queue:
+
+        # Get the state with the lowest key
+        current_cost, _, current_state = heapq.heappop(priority_queue)
+
+        # Skip outdated queue entries
+        if current_cost > distances[current_state]:
+            continue
+
+        # Get the current city and incoming link
+        current_city, incoming_link_id = current_state
+
+        # Examine each outgoing link
+        for neighbour in G.neighbors(current_city):
+
+            for link_id, data in G[current_city][neighbour].items():
+
+                # Convert ticket price from GBP to whole pence
+                price_pence = round(data["price_gbp"] * 100)
+
+                # Count a service change if the link ID changes
+                changes = 0
+
+                if incoming_link_id is not None and incoming_link_id != link_id:
+                    changes = 1
+
+                # Calculate the new lexicographic key
+                new_cost = (
+                    current_cost[0] + changes,
+                    current_cost[1] + price_pence
+                )
+
+                # Define the next state
+                next_state = (neighbour, link_id)
+
+                # Update if this state is new or a better key is found
+                if next_state not in distances or new_cost < distances[next_state]:
+
+                    distances[next_state] = new_cost
+                    previous[next_state] = (current_state, link_id)
+
+                    heapq.heappush(
+                        priority_queue,
+                        (new_cost, next(counter), next_state)
+                    )
+
+    # Find all states that reach the destination
+    destination_states = [
+        state for state in distances
+        if state[0] == destination
+    ]
+
+    # Check that the destination is reachable
+    if not destination_states:
+        raise ValueError("Destination is unreachable")
+
+    # Select the destination state with the lowest lexicographic key
+    best_state = min(
+        destination_states,
+        key=lambda state: distances[state]
+    )
+
+    total_key = distances[best_state]
+
+    # Reconstruct the route
+    current_state = best_state
+    route_cities = [destination]
+    route_links = []
+
+    while current_state != start_state:
+
+        previous_state, link_id = previous[current_state]
+
+        route_links.append(link_id)
+        current_state = previous_state
+        route_cities.append(current_state[0])
+
+    route_cities.reverse()
+    route_links.reverse()
+
+    # Recalculate total scheduled journey time from selected links
+    total_time = 0
+
+    for link_id in route_links:
+        for u, v, key, data in G.edges(keys=True, data=True):
+            if key == link_id:
+                total_time += data["time_hours"]
+                break
+
+    return total_key, route_cities, route_links, total_time
