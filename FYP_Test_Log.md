@@ -1098,7 +1098,7 @@ Berlin → Cologne at λ=30 was the one differing case where the λ-based method
 
 The lexicographic method prioritises fewer changes, then lower ticket price. The λ-based method minimises generalised cost, combining ticket price and journey time, including the λ-dependent change penalty. Across all 40 rows, Δcost (lex − λ) was non-negative, as expected.
 
-**Limitations:** 8 pairs out of 90 ordered pairs, with 5 λ values; the same pairs as T07 and T12. No ties occurred, so the tie rule was not exercised. The comparison is between two objectives on one small dataset (10 cities, 27 links, fares and times from single days in November 2026), so it shows how the rules behave and is not evidence about other networks. AI checked the predictions against the CSV before running.
+**Limitations:** 8 pairs out of 90 ordered pairs, with 5 λ values; the same pairs as T07 and T12. No ties occurred, so the tie rule was not exercised. The comparison is between two objectives on one small dataset (10 cities, 27 links, fares and times from single days in November 2026), so it shows how the rules behave and is not evidence about other networks. I checked the predictions against the CSV before running.
 
 **Commit:** 49e0fca. Prediction commit: 3998045.
 ## T14 – routing.py reproduces the T13 results (regression check)
