@@ -1109,8 +1109,21 @@ The lexicographic method prioritises fewer changes, then lower ticket price. The
 
 **Can-it-fail check (prediction):** if the interchange allowance in `routing.py` is temporarily changed from 0.5 to 0.4 hours, every row where either route has at least one change and λ > 0 will show a different generalised cost, so the check should report mismatches in those rows. Rows where both routes have 0 changes, and all rows at λ = 0, should still match.
 
-**Results:** [to be added]
+**Results**
 
-**Limitations:** [to be added]
+Script: `test_t14_regression.py`. It loads Dataset v1 (10 cities, 27 links), reads `results/t13_comparison.csv` read-only, and re-runs all 40 T13 comparisons (8 city pairs × λ ∈ {0, 5, 10, 20, 30}) through `routing.py`. For each row it checks 10 values against the CSV: links, price, time, changes and generalised cost, for both the λ-based and the lexicographic route.
+
+- **First full run: 39 / 40 PASS, 1 FAIL.** The failing row was Row 12 (Amsterdam → Paris, λ = 5). Only the two generalised-cost checks differed by £0.01 (mine £52.91, CSV £52.92). The links, price, time and changes all matched.
+- **Cause: rounding, not routing.** The route is L05, price £35.50, time 3.483 h, 0 changes, so the cost is 35.50 + 5 × 3.483 = 52.915, exactly on a half-penny. Python's `round(52.915, 2)` gives 52.91, while pandas/numpy `round(…, 2)` gives 52.92 (checked in both). The T13 notebook rounded with pandas, so the CSV holds 52.92.
+- **Change to the test.** The cost and price checks compared rounded values for exact equality, which is stricter than a CSV stored to 2 decimal places can support. I changed the rule to compare the unrounded value with the CSV value within half a penny (price and cost: ≤ 0.005; time: ≤ 0.0005; each plus 1e-9 for floating-point error). Links and changes remain exact matches. This change was made after seeing the failure, and is recorded here for that reason.
+- 
+- **Final run: 40 / 40 PASS, 0 FAIL.** `routing.py` reproduces every T13 result.
+
+**Limitations**
+
+- This is a regression test: it shows `routing.py` still gives the same answers as T13. It does not show T13's answers are correct. That rests on the T07, T12 and T13 predictions, which were written before running.
+- The comparison uses a half-penny tolerance on price and cost (and 0.0005 h on time), because the CSV stores 2 and 3 decimal places. A real error smaller than that would not be detected.
+- It covers Dataset v1, 8 city pairs and 5 values of λ only.
+- The comparison rule was changed once, after the first run (see above).
 
 **Commit:** [hash, second edit]
