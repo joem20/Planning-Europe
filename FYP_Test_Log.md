@@ -1129,4 +1129,4 @@ Script: `test_t14_regression.py`. It loads Dataset v1 (10 cities, 27 links), rea
 - It covers Dataset v1, 8 city pairs and 5 values of λ only.
 - The comparison rule was changed once, after the first run (see above).
 
-**Commit:** Prediction: 1399c61. `routing.py`: 3f3a127. Test script: e09dc78. Results: [hash, second edit].
+**Commit:** Prediction: 1399c61. `routing.py`: 3f3a127. Test script: e09dc78. Results: 40e06a3.
