@@ -18,13 +18,14 @@ This file records tests conducted during the development of the graph-based rout
 | T06d | Symmetry of route costs | All 45 unordered city pairs agree within £0.01 across five λ values | 18 Nov 2026 | PASS |
 | T06e | Monotonicity of generalised costs | Minimum cost for every ordered city pair does not decrease as λ increases | 18 Nov 2026 | PASS |
 | T07a | State-based Dijkstra on tiny test graph (A–B–C): interchange penalty applied at a service change, not at the origin | λ = 10: A→C direct, cost 84, links ['T3']. λ = 0: A→B→C, cost 40, links ['T1', 'T2']. A→A: cost 0, route ['A'], links [] | 21 Nov 2026 | PASS |
-| T07 | State-based Dijkstra on Dataset v1: 30-minute interchange penalty (λ × 0.5 h) applied correctly at each service change | State-based result matches brute-force enumeration of simple paths with penalty λ × 0.5 × (links − 1), on a sample of city pairs and λ values | 01 DEC 2026 | PASS |
+| T07 | State-based Dijkstra on Dataset v1: 30-minute interchange penalty (λ × 0.5 h) applied correctly at each service change | State-based result matches brute-force enumeration of simple paths with penalty λ × 0.5 × (links − 1), on a sample of city pairs and λ values | 1 DEC 2026 | PASS |
 | T08 | Negative lambda validation | Negative λ raises ValueError | 15 Nov 2026 | PASS |
 | T09 | Small graph: A–B–C–D | Minimum cost 8 via A→C→B→D | 15 Nov 2026 | PASS |
 | T10 | Starting city equals destination | cost 0, route [start], no links, for London and Zurich | 20 Nov 2026 | PASS |
 | T11 | Regression check: replace inline route-rebuilding loops in T02, T06 and T06b with `rebuild_route()` and rerun | Routes and costs identical to the earlier runs | 21 Nov 2026 | PASS |
 | T12 | Lexicographic comparison (fewest changes, then price) | Tiny graph, 8 Dataset v1 pairs against an independent reference, and a key-order can-it-fail check, all as predicted | 4–6 Dec 2026 | PASS |
 | T13 | λ-based vs lexicographic comparison (side by side) | 8 city pairs × 5 λ values = 40 comparisons; 29 SAME and 11 DIFFERS, all as predicted; 0 consistency or invariant failures; table saved to `results/t13_comparison.csv` | 6 Dec 2026 | PASS |
+| T14 | Regression: `routing.py` reproduces T13 (40 rows) | 40 / 40 rows match T13; can-it-fail: allowance 0.4 gave 30 / 40 PASS, 10 FAIL | 22 Dec 2026 | PASS |
 
 ## T01 – Basic Dijkstra test: London to Paris
 
@@ -1109,21 +1110,23 @@ The lexicographic method prioritises fewer changes, then lower ticket price. The
 
 **Can-it-fail check (prediction):** if the interchange allowance in `routing.py` is temporarily changed from 0.5 to 0.4 hours, every row where either route has at least one change and λ > 0 will show a different generalised cost, so the check should report mismatches in those rows. Rows where both routes have 0 changes, and all rows at λ = 0, should still match.
 
-**Results**
+**Results:**
 
 Script: `test_t14_regression.py`. It loads Dataset v1 (10 cities, 27 links), reads `results/t13_comparison.csv` read-only, and re-runs all 40 T13 comparisons (8 city pairs × λ ∈ {0, 5, 10, 20, 30}) through `routing.py`. For each row it checks 10 values against the CSV: links, price, time, changes and generalised cost, for both the λ-based and the lexicographic route.
 
 - **First full run: 39 / 40 PASS, 1 FAIL.** The failing row was Row 12 (Amsterdam → Paris, λ = 5). Only the two generalised-cost checks differed by £0.01 (mine £52.91, CSV £52.92). The links, price, time and changes all matched.
 - **Cause: rounding, not routing.** The route is L05, price £35.50, time 3.483 h, 0 changes, so the cost is 35.50 + 5 × 3.483 = 52.915, exactly on a half-penny. Python's `round(52.915, 2)` gives 52.91, while pandas/numpy `round(…, 2)` gives 52.92 (checked in both). The T13 notebook rounded with pandas, so the CSV holds 52.92.
 - **Change to the test.** The cost and price checks compared rounded values for exact equality, which is stricter than a CSV stored to 2 decimal places can support. I changed the rule to compare the unrounded value with the CSV value within half a penny (price and cost: ≤ 0.005; time: ≤ 0.0005; each plus 1e-9 for floating-point error). Links and changes remain exact matches. This change was made after seeing the failure, and is recorded here for that reason.
-- 
+  
 - **Final run: 40 / 40 PASS, 0 FAIL.** `routing.py` reproduces every T13 result.
+  
+**Can-it-fail result:** with `INTERCHANGE_HOURS` temporarily set to 0.4, the script reported **30 / 40 PASS, 10 FAIL**, so the check can fail. Nine of the failures were the 9 rows predicted from the CSV (rows 2, 3, 4, 5, 10, 17, 18, 19, 20: a change in either route and λ > 0), all showing different generalised costs. One failure was outside the predicted set: Row 12 (Amsterdam → Paris, λ = 5), where both T13 routes have 0 changes. My prediction was wrong for that row. At 0.4, the λ-based search chose `L19 → L18` (£16.98, 6.75 h, 1 change, cost 52.73) instead of `L05` (£35.50, 3.483 h, 0 changes, cost 52.915). At 0.5 the same alternative costs 53.23, so `L05` wins. A smaller interchange allowance can change the optimal route, not only the cost. The allowance was restored to 0.5, `git diff routing.py` was empty, and a re-run gave 40 / 40 PASS.
 
-**Limitations**
+**Limitations:**
 
 - This is a regression test: it shows `routing.py` still gives the same answers as T13. It does not show T13's answers are correct. That rests on the T07, T12 and T13 predictions, which were written before running.
-- The comparison uses a half-penny tolerance on price and cost (and 0.0005 h on time), because the CSV stores 2 and 3 decimal places. A real error smaller than that would not be detected.
+- The comparison uses a half-penny tolerance on price and cost (and 0.0005 h on time), because the CSV stores 2 and 3 decimal places. Any error smaller than that would go undetected.
 - It covers Dataset v1, 8 city pairs and 5 values of λ only.
 - The comparison rule was changed once, after the first run (see above).
 
-**Commit:** [hash, second edit]
+**Commit:** Prediction: 1399c61. `routing.py`: 3f3a127. Test script: e09dc78. Results: [hash, second edit].
