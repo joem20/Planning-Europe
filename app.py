@@ -20,12 +20,14 @@ lam = st.select_slider(
     value=10,
     format_func=lambda x: f"£{x}/hour"
 )
-if st.button("Find route"):
-    if origin == destination:
-        st.warning("Please choose two different cities.")
 
-    else:
-        routing.set_generalised_costs(G, lam)
+if st.button("Find route"):
+
+        if origin == destination:
+                st.warning("Please choose two different cities.")
+
+        else:
+            routing.set_generalised_costs(G, lam)
 
         try:
             cost, route_cities, links = routing.dijkstra_with_transfers(
@@ -36,11 +38,30 @@ if st.button("Find route"):
             total_cost = routing.generalised_cost(metrics, lam)
 
             st.write("Route:", " → ".join(route_cities))
-            st.write("Links:", links)
+            leg_rows = []
+
+            for i, link_id in enumerate(links):
+                city_a = route_cities[i]
+                city_b = route_cities[i + 1]
+
+                edge = G.get_edge_data(city_a, city_b, key=link_id)
+
+                leg_rows.append({
+                    "From": city_a,
+                    "To": city_b,
+                    "Operator": edge["operator"],
+                    "Mode": edge["mode"],
+                    "Price (£)": f"£{edge['price_gbp']:.2f}",
+                    "Time (hours)": f"{edge['time_hours']:.3f}",
+                    "Link ID": link_id
+            })
+
+            st.table(leg_rows)
+            st.write("Links:", ", ".join(links))
             st.write("Total price:", f"£{metrics['price_gbp']:.2f}")
             st.write("Travel time:", f"{metrics['time_hours']:.3f} hours")
-            st.write("Changes:", metrics["changes"])
+            st.write("Changes:", f"{metrics['changes']}")
             st.write("Generalised cost:", f"£{total_cost:.2f}")
 
         except ValueError:
-            st.error("No route found between these cities.")
+            st.error("No route found between these cities.")    
