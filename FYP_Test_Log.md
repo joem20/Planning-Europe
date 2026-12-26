@@ -26,6 +26,7 @@ This file records tests conducted during the development of the graph-based rout
 | T12 | Lexicographic comparison (fewest changes, then price) | Tiny graph, 8 Dataset v1 pairs against an independent reference, and a key-order can-it-fail check, all as predicted | 4–6 Dec 2026 | PASS |
 | T13 | λ-based vs lexicographic comparison (side by side) | 8 city pairs × 5 λ values = 40 comparisons; 29 SAME and 11 DIFFERS, all as predicted; 0 consistency or invariant failures; table saved to `results/t13_comparison.csv` | 6 Dec 2026 | PASS |
 | T14 | Regression: `routing.py` reproduces T13 (40 rows) | 40 / 40 rows match T13; can-it-fail: allowance 0.4 gave 30 / 40 PASS, 10 FAIL | 22 Dec 2026 | PASS |
+| T15 | Streamlit interface shows the T13 results and meets the interface requirements | Three routes match the predictions; default λ, same-city warning, data notice, calculation expander, legs table and data-not-loaded message behave as predicted; can-it-fail check fails as predicted | 26 Dec 2026 | PASS |
 
 ## T01 – Basic Dijkstra test: London to Paris
 
@@ -1153,8 +1154,30 @@ Script: `test_t14_regression.py`. It loads Dataset v1 (10 cities, 27 links), rea
 
 **Can-it-fail check (prediction):** use Berlin → Cologne with the selector at £30/hour. Expected result with the correct app: route `L27` then `L11`, £29.16, 5 h 04 min, 1 change, generalised cost £196.17. If λ is temporarily hard-coded to 10 in `app.py` for both the search and the cost, the search should choose the direct route `L21` instead: £9.99, 6 h 24 min, 0 changes, generalised cost £73.99. The check should then show a mismatch with T15.2 on route, price, time, changes and cost. This tests whether the selected λ reaches the routing calculation. The hard-coded value will be removed afterwards and `git diff app.py` checked.
 
-**Results:** [to be added]
+**Results (run 26 Dec 2026, `app.py` version `01770c7`):**
 
-**Limitations:** [to be added]
+| Test | Predicted | Observed | Result |
+| --- | --- | --- | --- |
+| T15.1 | £50.66, 9 h 22 min, 1, £149.32 | Same (L24 + L15) | PASS |
+| T15.2 | £29.16, 5 h 04 min, 1, £196.17 | Same (L27 + L11) | PASS |
+| T15.3 | £60.19, 7 h 49 min, 2, £148.35 | Same (L06 + L18 + L09) | PASS |
+| T15.4 | Default £10, five values, caption | Same | PASS |
+| T15.5 | Warning only | Same | PASS |
+| T15.6 | Data notice text | Same | PASS |
+| T15.7 | Expander worked example, Lyon → Cologne | £60.19 + £10 × (7.816 + 0.5 × 2) = £148.35 | PASS |
+| T15.8 | Legs table sums | £60.19 and 7.816 h | PASS |
+| T15.9 | Data-not-loaded message, nothing below it | Same; filename restored, `git diff app.py` empty | PASS |
+| T15.10 | Code inspection only | `except ValueError` on line 46 of `app.py`; not triggerable | Not run |
 
-**Commit:** Prediction: 709415a (the commit message says "results and predictions", but it contains predictions only; no test had been run). `app.py`: [hash]. Results: [hash, second edit].
+**Can-it-fail:** with `lam = 10` added after the slider, Berlin → Cologne at £30 returned direct L21, £9.99, 6 h 24 min, 0 changes, £73.99, as predicted. The expander also showed £10. Change reverted; `git diff app.py` empty.
+
+**Limitations:**
+- T15.10 (the "No route found" message) could not be triggered, because all 10 cities are connected and the same-city case is handled first. It was checked by code inspection only (`except ValueError`, line 46 of `app.py`).
+- T15.2 and T15.4 to T15.9 were seen on screen during development before the predictions were written, so for those tests the run confirms the final version and records the evidence; it is not an independent prediction. Only T15.1 and T15.3 were unseen.
+- The expected route values were taken from `results/t13_comparison.csv`, which comes from `routing.py`, not from an independent source. The test checks that the app shows what `routing.py` produces, not that the routes are the best possible.
+- The graph is cached and shared, and `set_generalised_costs` changes it on each search. This is fine for one user, but two users searching at the same time could affect each other's results.
+- Only the display and logic were tested, in one browser and one screen size. No other browsers, mobile screens or accessibility checks were done.
+- Only three routes were checked in the app. The other 37 T13 cases are covered by the T14 regression script, not by T15.
+- No users tested the interface. Usability was not evaluated.
+
+**Commit:** Prediction: 709415a (the commit message says "results and predictions", but it contains predictions only; no test had been run). `app.py`: 01770c7. Results: [hash, second edit].
