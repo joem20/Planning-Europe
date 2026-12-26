@@ -1130,3 +1130,33 @@ Script: `test_t14_regression.py`. It loads Dataset v1 (10 cities, 27 links), rea
 - The comparison rule was changed once, after the first run (see above).
 
 **Commit:** Prediction: 1399c61. `routing.py`: 3f3a127. Test script: e09dc78. Results: 40e06a3.
+
+## T15 - Streamlit interface shows the T13 results and meets the interface requirements
+
+**Purpose:** show that the Streamlit app (`app.py`) displays the same routes and costs as `routing.py` and the T13 results, and that the interface behaves as described in `UI_Requirements.md`.
+
+**Prediction (written 26 Dec 2026, before running):** The app code was already complete when these predictions were written. Three route values were taken from `results/t13_comparison.csv` (λ-based columns), not from the app; times were converted to hours and minutes by hand. T15.2 also appeared on screen during development, so it checks the display, not an independent prediction.
+
+| Test | Journey | λ | Price | Time | Changes | Generalised cost |
+|---|---|---|---|---|---|---|
+| T15.1 | Lyon → Zurich | £10 | £50.66 | 9 h 22 min | 1 | £149.32 |
+| T15.2 | Berlin → Cologne | £30 | £29.16 | 5 h 04 min | 1 | £196.17 |
+| T15.3 | Lyon → Cologne | £10 | £60.19 | 7 h 49 min | 2 | £148.35 |
+
+| Test | Check | Predicted behaviour |
+|---|---|---|
+| T15.4 | Default λ | The λ control opens at £10/hour. It offers only £0, £5, £10, £20 and £30, and the caption "Available values: £0 \| £5 \| £10 \| £20 \| £30 per hour" is shown. |
+| T15.5 | Same origin and destination | The warning "Please choose two different cities." is shown, and no route, table, cards or expander appear below it. |
+| T15.6 | Data notice | The text "Indicative fares for Thu 3 Dec 2026, one adult, direct services only. Fares collected 5–6 Nov 2026." is shown under the title. |
+| T15.7 | Calculation expander | For Lyon → Cologne at £10 the expander shows the formula "Generalised cost = price + λ × (travel time + 0.5 × changes)" and the example £60.19 + £10 × (7.816 + 0.5 × 2) = £148.35, matching the generalised cost card. |
+| T15.8 | Legs table | For Lyon → Cologne at £10, the leg prices add up to £60.19 and the leg times add up to 7.816 h, matching the cards (£60.19, 7 h 49 min). |
+| T15.9 | Missing dataset | With the CSV filename temporarily wrong, the message "Route data could not be loaded. Please contact the developer." is shown and no inputs appear. |
+| T15.10 | No route found | Cannot be triggered with Dataset v1, because every city pair has a route. The message "No route found between these cities." is checked by code inspection only. |
+
+**Can-it-fail check (prediction):** use Berlin → Cologne with the selector at £30/hour. Expected result with the correct app: route `L27` then `L11`, £29.16, 5 h 04 min, 1 change, generalised cost £196.17. If λ is temporarily hard-coded to 10 in `app.py` for both the search and the cost, the search should choose the direct route `L21` instead: £9.99, 6 h 24 min, 0 changes, generalised cost £73.99. The check should then show a mismatch with T15.2 on route, price, time, changes and cost. This tests whether the selected λ reaches the routing calculation. The hard-coded value will be removed afterwards and `git diff app.py` checked.
+
+**Results:** [to be added]
+
+**Limitations:** [to be added]
+
+**Commit:** Prediction: [hash]. `app.py`: [hash]. Results: [hash, second edit].
