@@ -30,7 +30,7 @@
 | D25 | 17 Dec 2026 | The λ control in the UI offers the five tested values only: £0, £5, £10, £20 and £30 per hour (default £10). | Every value has been verified against the brute-force reference (T07) and used in the T13 comparison, so no new testing or limitation is needed. A continuous slider would allow untested values and would not add to the evaluation. | T07, T13 in the test log; `UI_Requirements.md` |
 | D26 | 18 Dec 2026 | CO2 emissions are not added to the lexicographic key. They are recorded as future work and discussed in the PLESI section. | Supervisor suggested it on 18 Dec. It would need new per-link distance and emission-factor data with several assumptions, and would invalidate the completed T12–T14 results. Time is better spent on the UI, poster and report. | Supervision meeting, 18 Dec 2026 |
 | D27 | 18 Dec 2026 | Add a λ-aware lexicographic variant, key (changes, price + λ × time), as a second comparison after the UI is finished. The original (changes, price) rule stays. | Supervisor asked whether λ could be added to the lexicographic comparison. With both methods valuing time at λ, the comparison isolates how each treats changes (hard priority against 0.5λ penalty). At λ = 0 it equals the original rule. | Supervision meeting, 18 Dec 2026; planned as T16 |
-
+D28 | 26 Dec 2026 | Compared the built Streamlit app with the Figma frames and `UI_Requirements.md`. Not built: placeholder and disabled Find Route button, helper text, tagline, separate breakdown page. Amended: λ control (D25), link ID as a column, decimal hours in the legs table. | Time is better spent on T16 and the report. The prototype's inputs are fixed and tested, and the same-city case is handled by a warning. | `UI_Requirements.md` section 5; T15 note.
 
 
 
