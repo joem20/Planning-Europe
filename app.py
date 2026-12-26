@@ -69,5 +69,24 @@ if st.button("Find route"):
                 col3.metric("Changes", metrics["changes"])
                 col4.metric("Generalised cost", f"£{total_cost:.2f}")
 
+                with st.expander("How was this calculated?", expanded=False):
+                    st.write(
+                        "Generalised cost = price + λ × "
+                        f"(travel time + {routing.INTERCHANGE_HOURS} × changes)"
+                    )
+
+                    st.write(
+                        f"£{metrics['price_gbp']:.2f} + "
+                        f"£{lam} × "
+                        f"({metrics['time_hours']:.3f} + "
+                        f"{routing.INTERCHANGE_HOURS} × {metrics['changes']}) "
+                        f"= £{total_cost:.2f}"
+                    )
+
+                    st.caption(
+                        "Travel time excludes waiting at changes, which is covered "
+                        f"by the {routing.INTERCHANGE_HOURS} hour allowance per change."
+                    )
+
             except ValueError:
                 st.error("No route found between these cities.")    
