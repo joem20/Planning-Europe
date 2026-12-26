@@ -58,11 +58,16 @@ if st.button("Find route"):
                 })
 
                 st.table(leg_rows)
-                st.write("Links:", ", ".join(links))
-                st.write("Total price:", f"£{metrics['price_gbp']:.2f}")
-                st.write("Travel time:", f"{metrics['time_hours']:.3f} hours")
-                st.write("Changes:", f"{metrics['changes']}")
-                st.write("Generalised cost:", f"£{total_cost:.2f}")
+                total_minutes = round(metrics["time_hours"] * 60)
+                hours = total_minutes // 60
+                minutes = total_minutes % 60
+                travel_time_display = f"{hours} h {minutes:02d} min"
+
+                col1, col2, col3, col4 = st.columns(4)
+                col1.metric("Total price", f"£{metrics['price_gbp']:.2f}")
+                col2.metric("Travel time", travel_time_display)
+                col3.metric("Changes", metrics["changes"])
+                col4.metric("Generalised cost", f"£{total_cost:.2f}")
 
             except ValueError:
                 st.error("No route found between these cities.")    
