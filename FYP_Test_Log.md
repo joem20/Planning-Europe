@@ -1180,4 +1180,4 @@ Script: `test_t14_regression.py`. It loads Dataset v1 (10 cities, 27 links), rea
 - Only three routes were checked in the app. The other 37 T13 cases are covered by the T14 regression script, not by T15.
 - No users tested the interface. Usability was not evaluated.
 
-**Commit:** Prediction: 709415a (the commit message says "results and predictions", but it contains predictions only; no test had been run). `app.py`: 01770c7. Results: [hash, second edit].
+**Commit:** Prediction: 709415a (the commit message says "results and predictions", but it contains predictions only; no test had been run). `app.py`: 01770c7. Results: 6819bf8.
