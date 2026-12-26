@@ -909,8 +909,6 @@ Direct coach link L23 is expected to win at all five λ values, because every al
 - A variable name clash: an earlier cell overwrote `test_pairs` with 3-tuples, causing `ValueError: too many values to unpack`. I renamed the T07 variables to `t07_pairs` and `t07_lambdas`.
 - The Colab runtime reset between sessions. The first rerun of the loop recorded 40 `NameError`s because the functions were not defined. The cells were rerun in order, and the rerun reproduced the earlier results.
 
-**AI use:** AI helped design the test cases and check the hand-calculated tables
-
 **Limitations**
 - 8 directed pairs on a 10-city, 27-link graph; this is a sample, not every pair.
 - No ties between optimal routes, so the tie-handling logic was not exercised.
@@ -1135,7 +1133,7 @@ Script: `test_t14_regression.py`. It loads Dataset v1 (10 cities, 27 links), rea
 
 **Purpose:** show that the Streamlit app (`app.py`) displays the same routes and costs as `routing.py` and the T13 results, and that the interface behaves as described in `UI_Requirements.md`.
 
-**Prediction (written 26 Dec 2026, before running):** The app code was already complete when these predictions were written. Three route values were taken from `results/t13_comparison.csv` (λ-based columns), not from the app; times were converted to hours and minutes by hand. T15.2 also appeared on screen during development, so it checks the display, not an independent prediction.
+**Prediction (written 26 Dec 2026, before running):** The app code was already complete when these predictions were written. Three route values were taken from `results/t13_comparison.csv` (λ-based columns), not from the app; times were converted to hours and minutes by hand. T15.1 and T15.3 were not seen in the app before these predictions were written. T15.2 and T15.4 to T15.9 were already seen on screen during development (including T15.9, where the CSV filename was temporarily changed and the error message was observed), so for those tests the run confirms the final committed version of the app and records the evidence; it is not an independent prediction.
 
 | Test | Journey | λ | Price | Time | Changes | Generalised cost |
 |---|---|---|---|---|---|---|
