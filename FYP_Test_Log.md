@@ -1159,4 +1159,4 @@ Script: `test_t14_regression.py`. It loads Dataset v1 (10 cities, 27 links), rea
 
 **Limitations:** [to be added]
 
-**Commit:** Prediction: [hash]. `app.py`: [hash]. Results: [hash, second edit].
+**Commit:** Prediction: 709415a (the commit message says "results and predictions", but it contains predictions only; no test had been run). `app.py`: [hash]. Results: [hash, second edit].
