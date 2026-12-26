@@ -3,12 +3,20 @@ import routing
 
 st.set_page_config(page_title="Planning Europe My Way")
 st.title("Planning Europe My Way")
+st.caption(
+    "Indicative fares for Thu 3 Dec 2026, one adult, direct services only. "
+    "Fares collected 5–6 Nov 2026."
+)
 
 @st.cache_resource
 def load_graph():
     return routing.load_graph("routes_dataset_v1.csv")
 
-G = load_graph()
+try:
+    G = load_graph()
+except Exception:
+    st.error("Route data could not be loaded. Please contact the developer.")
+    st.stop()
 cities = sorted(G.nodes())
 
 origin = st.selectbox("Origin", cities)
@@ -34,6 +42,11 @@ if st.button("Find route"):
                 cost, route_cities, links = routing.dijkstra_with_transfers(
                     G, origin, destination, lam
                 )
+
+            except ValueError:
+                st.error("No route found between these cities.")
+
+            else:
 
                 metrics = routing.evaluate_route(G, links)
                 total_cost = routing.generalised_cost(metrics, lam)
@@ -88,5 +101,4 @@ if st.button("Find route"):
                         f"by the {routing.INTERCHANGE_HOURS} hour allowance per change."
                     )
 
-            except ValueError:
-                st.error("No route found between these cities.")    
+            
