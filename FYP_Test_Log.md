@@ -1293,4 +1293,4 @@ As predicted, Berlin → Cologne chose L26 instead of L21 at λ = 5 (and at λ =
 - The can-it-fail check tests one kind of fault (a scaling error), so it does not show that no other bug exists.
 - The variant is not part of the app (D24).
 
-**Commit:** Function: d428b11 (before the predictions; not run). Predictions: 4f3fe86. Spot check script: 63a0381. Comparison script and table: ea33c53. Results: [hash, second edit].
+**Commit:** Function: d428b11 (before the predictions; not run). Predictions: 4f3fe86. Spot check script: 63a0381. Comparison script and table: ea33c53. Results: a5397b9.
