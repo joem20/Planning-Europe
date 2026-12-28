@@ -1,0 +1,41 @@
+City pair,Lambda,Route,Price (£),Time (hours),Changes,Equals T07,Equals T12
+Lyon -> Zurich,0,L24 -> L15,50.66,9.366,1,True,True
+Lyon -> Zurich,5,L24 -> L15,50.66,9.366,1,True,True
+Lyon -> Zurich,10,L24 -> L15,50.66,9.366,1,True,True
+Lyon -> Zurich,20,L06 -> L14,96.74,6.0,1,True,False
+Lyon -> Zurich,30,L06 -> L14,96.74,6.0,1,True,False
+Berlin -> Cologne,0,L21,9.99,6.4,0,True,True
+Berlin -> Cologne,5,L21,9.99,6.4,0,True,True
+Berlin -> Cologne,10,L21,9.99,6.4,0,True,True
+Berlin -> Cologne,20,L21,9.99,6.4,0,True,True
+Berlin -> Cologne,30,L21,9.99,6.4,0,False,True
+Amsterdam -> Paris,0,L05,35.5,3.483,0,False,True
+Amsterdam -> Paris,5,L05,35.5,3.483,0,True,True
+Amsterdam -> Paris,10,L05,35.5,3.483,0,True,True
+Amsterdam -> Paris,20,L05,35.5,3.483,0,True,True
+Amsterdam -> Paris,30,L05,35.5,3.483,0,True,True
+Lyon -> Cologne,0,L06 -> L18 -> L09,60.19,7.816,2,False,True
+Lyon -> Cologne,5,L06 -> L18 -> L09,60.19,7.816,2,True,True
+Lyon -> Cologne,10,L06 -> L18 -> L09,60.19,7.816,2,True,True
+Lyon -> Cologne,20,L06 -> L04 -> L09,90.2,5.216,2,True,False
+Lyon -> Cologne,30,L06 -> L04 -> L09,90.2,5.216,2,True,False
+Frankfurt -> Berlin,0,L27,9.99,3.917,0,True,True
+Frankfurt -> Berlin,5,L27,9.99,3.917,0,True,True
+Frankfurt -> Berlin,10,L27,9.99,3.917,0,True,True
+Frankfurt -> Berlin,20,L27,9.99,3.917,0,True,True
+Frankfurt -> Berlin,30,L27,9.99,3.917,0,True,True
+London -> Paris,0,L16,28.49,8.333,0,True,True
+London -> Paris,5,L01,58.0,2.333,0,True,False
+London -> Paris,10,L01,58.0,2.333,0,True,False
+London -> Paris,20,L01,58.0,2.333,0,True,False
+London -> Paris,30,L01,58.0,2.333,0,True,False
+Lyon -> Paris,0,L06,20.85,1.933,0,True,True
+Lyon -> Paris,5,L06,20.85,1.933,0,True,True
+Lyon -> Paris,10,L06,20.85,1.933,0,True,True
+Lyon -> Paris,20,L06,20.85,1.933,0,True,True
+Lyon -> Paris,30,L06,20.85,1.933,0,True,True
+Zurich -> Frankfurt,0,L23,16.99,6.333,0,True,True
+Zurich -> Frankfurt,5,L23,16.99,6.333,0,True,True
+Zurich -> Frankfurt,10,L23,16.99,6.333,0,True,True
+Zurich -> Frankfurt,20,L23,16.99,6.333,0,True,True
+Zurich -> Frankfurt,30,L23,16.99,6.333,0,True,True
