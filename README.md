@@ -37,6 +37,12 @@ python test_t14_regression.py
 This repeats the 40 route comparisons from T13 and should end with `T14 RESULT: 40 / 40 PASS, 0 FAIL`.
 
 ```
+python test_t16_comparison.py
+```
+
+This runs the λ-aware lexicographic search on the 40 cases from T13, checks the predictions made before the run, and writes `results/t16_comparison.csv`. It should end with `T16 RESULT: 5 / 5 checks PASS, 0 FAIL`.
+
+```
 python t16_spotcheck.py
 ```
 
@@ -50,6 +56,7 @@ This prints the λ-aware lexicographic search result for two spot-check cases (s
 | `routing.py` | Graph loading and the search functions |
 | `routes_dataset_v1.csv` | Dataset v1 (10 cities, 27 links) |
 | `test_t14_regression.py` | Regression test (T14) |
+| `test_t16_comparison.py` | 40-case comparison and prediction checks for the λ-aware lexicographic search (T16) |
 | `t16_spotcheck.py` | Spot check for the λ-aware lexicographic search (T16) |
 | `results/` | Result tables from the experiments (see `results/README.md`) |
 | `FYP_Test_Log.md`, `FYP_Decision_Log.md`, `FYP_Supervision_Log.md` | Test, decision and supervision logs |
