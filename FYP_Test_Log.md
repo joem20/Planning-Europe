@@ -27,6 +27,7 @@ This file records tests conducted during the development of the graph-based rout
 | T13 | λ-based vs lexicographic comparison (side by side) | 8 city pairs × 5 λ values = 40 comparisons; 29 SAME and 11 DIFFERS, all as predicted; 0 consistency or invariant failures; table saved to `results/t13_comparison.csv` | 6 Dec 2026 | PASS |
 | T14 | Regression: `routing.py` reproduces T13 (40 rows) | 40 / 40 rows match T13; can-it-fail: allowance 0.4 gave 30 / 40 PASS, 10 FAIL | 22 Dec 2026 | PASS |
 | T15 | Streamlit interface shows the T13 results and meets the interface requirements | Three routes match the predictions; default λ, same-city warning, data notice, calculation expander, legs table and data-not-loaded message behave as predicted; can-it-fail check fails as predicted | 26 Dec 2026 | PASS |
+| T16 | λ-aware lexicographic search (fewest changes, then price + λ × time) | Predictions P1 to P4: 5 / 5 checks PASS; can-it-fail (scaling fault): 1 / 5 PASS, 4 FAIL | 28 Dec 2026 | PASS |
 
 ## T01 – Basic Dijkstra test: London to Paris
 
