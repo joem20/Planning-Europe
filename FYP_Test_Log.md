@@ -1183,3 +1183,75 @@ Script: `test_t14_regression.py`. It loads Dataset v1 (10 cities, 27 links), rea
 **Commit:** Prediction: 709415a (the commit message says "results and predictions", but it contains predictions only; no test had been run). `app.py`: 01770c7. Results: 6819bf8.
 
 **Note added after the run (26 Dec 2026):** the T15 Purpose says the interface meets `UI_Requirements.md`, but the predictions covered only the behaviours listed above. Comparing the app with the requirements afterwards found requirements that were not tested because they were not built (placeholder, disabled Find Route button) or amended (link ID as a column, decimal hours in the legs table, λ control as five values). These are recorded in `UI_Requirements.md` and D28. The T15 results above are unchanged.
+
+## T16 - λ-aware lexicographic search matches its predicted behaviour
+
+**Purpose:** show that `dijkstra_lexicographic_lambda` (fewest changes first, then the lowest price + λ × time) behaves as designed, and compare it with the λ-based and original lexicographic methods on the same 40 cases as T13.
+
+**Status when the predictions were written (28 Dec 2026):** the function was drafted and committed (`d428b11`, "drafted, not yet run") before these predictions, and has not been run on any city pair. `test_t14_regression.py` was re-run after adding it: 40 / 40 PASS (it does not call the new function). A syntax error from pasting the function was caught by `py_compile` and fixed before any run.
+
+**Method:** the key is `(changes, 60 × price_pence + rate × duration_min)` with `rate = round(λ × 100)`. This equals 60 × (price + λ × time) in pence, so all arithmetic is in integers. The 0.5 hour change allowance is left out of the key, because routes with the same number of changes get the same allowance.
+
+**Prediction (written 28 Dec 2026, before running):** the predictions come from the T13 table (`results/t13_comparison.csv`). For each of the 40 rows:
+
+- **Case A:** T13 says SAME (λ-based route = lexicographic route). The variant gives that route.
+- **Case B:** T13 says DIFFERS and the two routes have the same number of changes. The variant gives the λ-based route.
+- **Case C:** T13 says DIFFERS and the λ-based route has more changes. The variant gives the route with the fewest changes and the lowest price + λ × time. At λ = 0 this is always the lexicographic route.
+
+**Assumption:** no two routes have exactly equal cost. If they do, the tie-break may differ.
+
+| Prediction | Expected result |
+| --- | --- |
+| P1: at λ = 0, all eight pairs match T12 | 8 / 8 |
+| P2: the SAME rows match T13 (T07 = T12) | 29 / 29 |
+| P4: variant equals T07 | 37 / 40 |
+| P4: variant equals T12 | 32 / 40 |
+
+**P3: the 11 rows where T13 says DIFFERS**
+
+| City pair | λ | Case | Predicted route | Price | Time (h) | Changes |
+| --- | --- | --- | --- | --- | --- | --- |
+| Lyon → Zurich | 20 | B | L06 → L14 | £96.74 | 6.000 | 1 |
+| Lyon → Zurich | 30 | B | L06 → L14 | £96.74 | 6.000 | 1 |
+| Berlin → Cologne | 30 | C | L21 | £9.99 | 6.400 | 0 |
+| Amsterdam → Paris | 0 | C | L05 | £35.50 | 3.483 | 0 |
+| Lyon → Cologne | 0 | C | L06 → L18 → L09 | £60.19 | 7.816 | 2 |
+| Lyon → Cologne | 20 | B | L06 → L04 → L09 | £90.20 | 5.216 | 2 |
+| Lyon → Cologne | 30 | B | L06 → L04 → L09 | £90.20 | 5.216 | 2 |
+| London → Paris | 5 | B | L01 | £58.00 | 2.333 | 0 |
+| London → Paris | 10 | B | L01 | £58.00 | 2.333 | 0 |
+| London → Paris | 20 | B | L01 | £58.00 | 2.333 | 0 |
+| London → Paris | 30 | B | L01 | £58.00 | 2.333 | 0 |
+
+**Berlin → Cologne at λ = £30 (case C), manual comparison.** The two direct links are L21 (£9.99, 384 min, 6.400 h) and L26 (£55.99, 334 min, 5.567 h). Both have zero changes.
+
+- L21: £9.99 + 30 × 6.4 = £201.99
+- L26: £55.99 + 30 × 334/60 = £222.99
+
+L21 wins. T07's route has one change, whereas T12 and the variant choose a direct route.
+
+**P5: predicted keys (checks the integer scaling)**
+
+| City pair | λ | Predicted key |
+| --- | --- | --- |
+| Berlin → Cologne | 30 | (0, 1211940) = 60 × 999 + 3000 × 384 |
+| London → Paris | 10 | (0, 488000) = 60 × 5800 + 1000 × 140 |
+
+**Can-it-fail prediction:** the check is to temporarily remove `60 *` before `price_pence` in `edge_cost` in `dijkstra_lexicographic_lambda`. This makes time count 60 times more heavily relative to price. At λ = 0, the time part is zero, so the route choices should be unchanged.
+
+Berlin → Cologne at λ = £5 (rate = 500 pence per hour). Both direct links have zero changes, so the second part of the key decides:
+
+| Link | Correct key (with `60 *`) | Faulty key (without `60 *`) |
+| --- | --- | --- |
+| L21 (999 pence, 384 min) | 60 × 999 + 500 × 384 = 251,940 | 999 + 500 × 384 = 192,999 |
+| L26 (5,599 pence, 334 min) | 60 × 5,599 + 500 × 334 = 502,940 | 5,599 + 500 × 334 = 172,599 |
+
+The correct function chooses L21 (lower key). The faulty function has the lower key for L26, so it should choose L26.
+
+Predicted T13 SAME failure: Berlin → Cologne at λ = £5. T07 and T12 both select L21, but the faulty function is expected to select L26. Other SAME rows at λ > 0 may also fail; this is the one predicted row.
+
+**Results:** [to be added after the run]
+
+**Limitations:** [to be added]
+
+**Commit:** Function: d428b11 (before the predictions; not run). Predictions: [hash]. Results: [hash, second edit].
