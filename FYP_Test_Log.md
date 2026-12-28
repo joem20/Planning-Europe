@@ -1250,8 +1250,17 @@ The correct function chooses L21 (lower key). The faulty function has the lower 
 
 Predicted T13 SAME failure: Berlin → Cologne at λ = £5. T07 and T12 both select L21, but the faulty function is expected to select L26. Other SAME rows at λ > 0 may also fail; this is the one predicted row.
 
-**Results:** [to be added after the run]
+**Results:**
+
+**First run (28 Dec 2026, after the predictions commit `4f3fe86`):** spot check with `t16_spotcheck.py` on the two P5 cases.
+
+| Case | Predicted key | Observed key | Route | Result |
+| --- | --- | --- | --- | --- |
+| Berlin → Cologne, λ = 30 | (0, 1211940) | (0, 1211940) | L21 | PASS |
+| London → Paris, λ = 10 | (0, 488000) | (0, 488000) | L01 | PASS |
+
+The 40-row comparison (P1 to P4) and the can-it-fail check are still to be run.
 
 **Limitations:** [to be added]
 
-**Commit:** Function: d428b11 (before the predictions; not run). Predictions: [hash]. Results: [hash, second edit].
+**Commit:** Function: d428b11 (before the predictions; not run). Predictions: 4f3fe86. Spot check script: 63a0381. Results: [hash, second edit].
