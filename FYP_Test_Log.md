@@ -1181,3 +1181,5 @@ Script: `test_t14_regression.py`. It loads Dataset v1 (10 cities, 27 links), rea
 - No users tested the interface. Usability was not evaluated.
 
 **Commit:** Prediction: 709415a (the commit message says "results and predictions", but it contains predictions only; no test had been run). `app.py`: 01770c7. Results: 6819bf8.
+
+**Note added after the run (26 Dec 2026):** the T15 Purpose says the interface meets `UI_Requirements.md`, but the predictions covered only the behaviours listed above. Comparing the app with the requirements afterwards found requirements that were not tested because they were not built (placeholder, disabled Find Route button) or amended (link ID as a column, decimal hours in the legs table, λ control as five values). These are recorded in `UI_Requirements.md` and D28. The T15 results above are unchanged.
