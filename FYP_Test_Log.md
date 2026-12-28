@@ -1259,8 +1259,38 @@ Predicted T13 SAME failure: Berlin → Cologne at λ = £5. T07 and T12 both sel
 | Berlin → Cologne, λ = 30 | (0, 1211940) | (0, 1211940) | L21 | PASS |
 | London → Paris, λ = 10 | (0, 488000) | (0, 488000) | L01 | PASS |
 
-The 40-row comparison (P1 to P4) and the can-it-fail check are still to be run.
+**Comparison run (28 Dec 2026):** `test_t16_comparison.py` on the 40 rows of T13, saved as `results/t16_comparison.csv`.
 
-**Limitations:** [to be added]
+| Prediction | Predicted | Observed | Result |
+| --- | --- | --- | --- |
+| P1: at λ = 0, variant matches T12 | 8 / 8 | 8 / 8 | PASS |
+| P2: SAME rows match T07 | 29 / 29 | [29 / 29 from your screenshot] | PASS |
+| P3: the 11 DIFFERS rows (route, price, time, changes) | 11 / 11 | 11 / 11 | PASS |
+| P4: variant equals T07 | 37 / 40 | 37 / 40 | PASS |
+| P4: variant equals T12 | 32 / 40 | 32 / 40 | PASS |
 
-**Commit:** Function: d428b11 (before the predictions; not run). Predictions: 4f3fe86. Spot check script: 63a0381. Results: [hash, second edit].
+Overall: `T16 RESULT: 5 / 5 checks PASS, 0 FAIL`. The predictions were not changed after the run.
+
+**Can-it-fail result:** with `60 *` removed from `edge_cost` (time weighted 60 times more heavily against price), the script reported `T16 RESULT: 1 / 5 checks PASS, 4 FAIL`:
+
+| Check | Correct function | With the fault |
+| --- | --- | --- |
+| P1 (λ = 0) | 8 / 8 PASS | 8 / 8 PASS |
+| P2 (SAME rows match T07) | [your correct count] | 22 / 29 FAIL |
+| P3 total | 11 / 11 PASS | 8 / 11 FAIL |
+| P4 equals T07 | 37 / 40 PASS | 28 / 40 FAIL |
+| P4 equals T12 | 32 / 40 PASS | 24 / 40 FAIL |
+
+As predicted, Berlin → Cologne chose L26 instead of L21 at λ = 5 (and at λ = 10, 20, and 30), and at λ = 0 nothing changed. More rows failed than the one predicted: 7 of the 29 SAME rows changed route. The fault was removed afterwards; `git diff routing.py` was empty, and the script returned to 5/5 PASS.
+
+**Limitations:**
+
+- The predictions and the 40 cases both come from T13, so this checks the variant against T13's routes, not against an independent implementation.
+- Only the 8 city pairs and 5 values of λ in T13 were tested.
+- The no-ties assumption was not checked separately; no result contradicted the predictions.
+- The key uses minutes (`duration_min`), while the other methods use the rounded `time_hours`; all prices, times and changes in the table were measured with `evaluate_route`.
+- The expected routes for P3 are hard-coded in the script, copied from the predictions above.
+- The can-it-fail check tests one kind of fault (a scaling error), so it does not show that no other bug exists.
+- The variant is not part of the app (D24).
+
+**Commit:** Function: d428b11 (before the predictions; not run). Predictions: 4f3fe86. Spot check script: 63a0381. Comparison script and table: ea33c53. Results: [hash, second edit].
