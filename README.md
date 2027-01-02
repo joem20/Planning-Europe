@@ -15,7 +15,7 @@ A generalised cost function balances these criteria using a configurable value o
 
 ## Research Question
 
-How effectively can a graph-based multi-criteria optimisation system identify cost-effective multi-city travel routes across a defined European transport network, balancing ticket price and journey time?
+How effectively can a graph-based routing system find journeys between a small set of European cities, and how does adding journey price as a second criterion, and varying the weight given to journey time, change the routes it recommends?
 
 ## Run the app
 
